@@ -1,6 +1,7 @@
 import { useEffect, type RefObject } from "react";
 import p5 from "p5";
 import iconSvg from "src/assets/40c3-creator/Logos/Logo.svg?raw";
+import textSvg from "src/assets/40c3-creator/Logos/LogoText.svg?raw";
 
 type Size = { width: number; height: number };
 
@@ -17,6 +18,7 @@ export function parseLogo(svg: string) {
 }
 
 export const LOGO_ICON = parseLogo(iconSvg);
+export const LOGO_TEXT = parseLogo(textSvg);
 
 export function fitLogo(logo: Size, box: Size) {
   const scale = Math.min(box.width / logo.width, box.height / logo.height) * 0.8;

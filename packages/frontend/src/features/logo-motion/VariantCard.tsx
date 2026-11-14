@@ -2,7 +2,9 @@ import "src/features/logo-motion/VariantCard.css";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useP5Sketch, type Sketch } from "src/features/logo-motion/logo";
-import { drawAssembly, drawGlitch, drawLed } from "src/features/logo-motion/sketches";
+import { drawAssembly } from "src/features/logo-motion/sketches/assembly";
+import { drawGlitch } from "src/features/logo-motion/sketches/glitch";
+import { drawLed } from "src/features/logo-motion/sketches/ledWall";
 
 export interface VariantCardProps {
     variant: "ledWall" | "assembly" | "glitch";
