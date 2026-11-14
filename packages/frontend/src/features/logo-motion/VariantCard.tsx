@@ -2,22 +2,22 @@ import "src/features/logo-motion/VariantCard.css";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useP5Sketch, type Sketch } from "src/features/logo-motion/logo";
-import { drawAssembly, drawOutline } from "src/features/logo-motion/sketches";
+import { drawAssembly, drawGlitch, drawLed } from "src/features/logo-motion/sketches";
 
 export interface VariantCardProps {
     variant: "ledWall" | "assembly" | "glitch";
 }
 
 const SKETCHES: Record<VariantCardProps["variant"], Sketch> = {
-  ledWall: drawOutline,
+  ledWall: drawLed,
   assembly: drawAssembly,
-  glitch: drawOutline,
+  glitch: drawGlitch,
 };
 
 export const VariantCard = ({ variant }: VariantCardProps) => {
      const { t } = useTranslation();
      const stageRef = useRef<HTMLDivElement>(null);
-     useP5Sketch(stageRef, SKETCHES[variant]);
+     useP5Sketch(stageRef, SKETCHES[variant], t(`pages.logoMotion.variants.${variant}.imageLabel`));
     return (
         <li key={variant} className="logo-motion-card">
           <div ref={stageRef} className="logo-motion-stage" />

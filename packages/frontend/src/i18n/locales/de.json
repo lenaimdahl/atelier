@@ -135,14 +135,17 @@
       "variants": {
         "ledWall": {
           "title": "LED-WAND",
+          "imageLabel": "Das 40C3-Logo als Raster aus Punkten, über das diagonal Farbstreifen laufen.",
           "description": "Jeder Punkt ist eine kleine Lampe. Eine Farbwelle rollt über das Logo und hört einfach nicht auf."
         },
         "assembly": {
           "title": "MONTAGE",
+          "imageLabel": "Das 40C3-Logo, das sich Teil für Teil über seiner dunklen Kontur zusammensetzt.",
           "description": "Teil für Teil gleitet das Logo an seinen Platz. Wie ein Möbel zum Selbstaufbauen, nur ohne Schrauben."
         },
         "glitch": {
           "title": "STÖRSIGNAL",
+          "imageLabel": "Das 40C3-Logo in Grün, das kurz in verschobene Streifen und Farben zerfällt.",
           "description": "Meistens ruhig, dann bricht kurz das Signal weg. Farben verrutschen, Streifen springen, und das Logo fängt sich wieder."
         }
       }

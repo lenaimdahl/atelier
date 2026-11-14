@@ -135,14 +135,17 @@
       "variants": {
         "ledWall": {
           "title": "LED WALL",
+          "imageLabel": "The 40C3 logo drawn as a grid of dots, with bands of color moving diagonally across it.",
           "description": "Every dot is a tiny lamp. A wave of color rolls across the logo and just keeps going."
         },
         "assembly": {
           "title": "ASSEMBLY",
+          "imageLabel": "The 40C3 logo assembling itself piece by piece over its dark outline.",
           "description": "Piece by piece, the logo slides into place. Like flat-pack furniture, minus the leftover screws."
         },
         "glitch": {
           "title": "SIGNAL NOISE",
+          "imageLabel": "The 40C3 logo in green, briefly breaking up into shifted stripes and colors.",
           "description": "Mostly calm, then the signal drops for a second. Colors slip, stripes jump, and the logo pulls itself together again."
         }
       }

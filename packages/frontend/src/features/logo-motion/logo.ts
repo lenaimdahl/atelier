@@ -27,7 +27,7 @@ export function fitLogo(logo: Size, box: Size) {
   };
 }
 
-export function useP5Sketch(ref: RefObject<HTMLElement | null>, sketch: Sketch) {
+export function useP5Sketch(ref: RefObject<HTMLElement | null>, sketch: Sketch, description: string) {
   useEffect(() => {
     const container = ref.current;
     if (!container) {
@@ -37,8 +37,9 @@ export function useP5Sketch(ref: RefObject<HTMLElement | null>, sketch: Sketch) 
     const instance = new p5((p) => {
       sketch(p, container);
       const userSetup = p.setup;
-      p.setup = () => {
-        userSetup?.();
+      p.setup = async () => {
+        await userSetup?.();
+        p.describe(description);
         if (cleanup.signal.aborted) {
           void p.remove();
         }
@@ -48,5 +49,5 @@ export function useP5Sketch(ref: RefObject<HTMLElement | null>, sketch: Sketch) 
       cleanup.abort();
       void instance.remove();
     };
-  }, [ref, sketch]);
+  }, [ref, sketch, description]);
 }
