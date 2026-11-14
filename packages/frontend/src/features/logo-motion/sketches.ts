@@ -58,11 +58,21 @@ export const drawLed: Sketch = (p, container) => {
 };
 
 export const drawAssembly: Sketch = (p, container) => {
+  const pieceDuration = 700;
+  const pieceDelay = 400;
+  const holdDuration = 1800;
+  const fadeDuration = 500;
+  const flyDistance = 40;
+  const pieceColors = [COLORS[0], COLORS[5], COLORS[6], COLORS[7], COLORS[1]];
   const pieces = LOGO_ICON.paths.map((path) => new Path2D(path));
+  const buildDuration = (pieces.length - 1) * pieceDelay + pieceDuration;
+  const loopDuration = buildDuration + holdDuration + fadeDuration;
+  let reduceMotion = false;
 
   p.setup = () => {
     p.createCanvas(container.clientWidth, container.clientHeight);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
       p.noLoop();
     }
   };
@@ -80,15 +90,21 @@ export const drawAssembly: Sketch = (p, container) => {
       context.stroke(piece);
     }
 
-    const progress = Math.min(p.millis() / 1000, 1);
-    const offset = (1 - progress) * -40;
+    const time = reduceMotion ? buildDuration : p.millis() % loopDuration;
+    const fadeOut = 1 - p.constrain((time - buildDuration - holdDuration) / fadeDuration, 0, 1);
 
-    context.save();
-    context.translate(offset, offset);
-    context.globalAlpha = progress;
-    context.fillStyle = COLORS[0];
-    context.fill(pieces[0]);
-    context.restore();
+    pieces.forEach((piece, index) => {
+      const progress = p.constrain((time - index * pieceDelay) / pieceDuration, 0, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      const offset = (1 - eased) * -flyDistance;
+
+      context.save();
+      context.translate(offset, offset);
+      context.globalAlpha = progress * fadeOut;
+      context.fillStyle = pieceColors[index % pieceColors.length];
+      context.fill(piece);
+      context.restore();
+    });
   };
 };
 
