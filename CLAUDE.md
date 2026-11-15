@@ -128,4 +128,4 @@ go test ./...
 
 - Secrets only via environment variables, never in the repo.
 - The backend requires `DATABASE_URL`. `TRUST_PROXY=true` only behind a proxy that sets `X-Forwarded-For`.
-- The frontend loads nothing from third parties. Keep it that way, the Content-Security-Policy in `packages/frontend/nginx.conf.template` depends on it.
+- The frontend loads nothing from third parties. Keep it that way, the Content-Security-Policy in `packages/frontend/nginx.conf` depends on it. The production API URL is set in `packages/.env.production` and must match the CSP there.

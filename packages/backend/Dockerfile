@@ -1,11 +1,11 @@
 FROM golang:1.26.5-alpine AS build
 # hadolint global ignore=DL3059
 WORKDIR /src
-COPY go.mod go.sum ./
-COPY *.go ./
-COPY catalog ./catalog
-COPY models ./models
-COPY migrations ./migrations
+COPY packages/backend/go.mod packages/backend/go.sum ./
+COPY packages/backend/*.go ./
+COPY packages/backend/catalog ./catalog
+COPY packages/backend/models ./models
+COPY packages/backend/migrations ./migrations
 RUN CGO_ENABLED=0 go build -o /atelier-backend .
 
 FROM alpine:3.22

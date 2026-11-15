@@ -133,7 +133,6 @@ jobs:
           context: .
           file: packages/frontend/Dockerfile
           push: false
-          build-args: VITE_API_URL=https://api.example.org
 
   build_backend_dockerfile:
     name: Build backend Docker image
@@ -151,7 +150,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
         with:
-          context: packages/backend
+          context: .
           file: packages/backend/Dockerfile
           push: false
 
@@ -166,26 +165,57 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Generate and validate nginx config
+      - name: Validate nginx config
         run: |
-          API_ORIGIN=https://api.example.org envsubst '${API_ORIGIN}' \
-            < packages/frontend/nginx.conf.template > /etc/nginx/conf.d/default.conf
+          cp packages/frontend/nginx.conf /etc/nginx/conf.d/default.conf
           nginx -t
+
+  publish:
+    name: Publish Release and Docker images
+    needs:
+      - lint_frontend_dockerfile
+      - lint_backend_dockerfile
+      - build_frontend_dockerfile
+      - build_backend_dockerfile
+      - test_nginx_config
+    permissions:
+      contents: write
+      packages: write
+      issues: write
+    outputs:
+      new_release_published: ${{ steps.publish_release.outputs.new_release_published }}
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Publish Release and Docker images
+        id: publish_release
+        uses: ffflorian/actions/docker-image-release@83b8d7dce00aa38dea675be1e8174b5d46aae343
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          git_author: 'lenaimdahl'
+          git_email: 'mail@lenaimdahl.de'
+          dockerfiles: |
+            frontend:packages/frontend/Dockerfile
+            backend:packages/backend/Dockerfile
 
   deploy_frontend:
     name: Deploy latest frontend image
-    needs:
-      - build_frontend_dockerfile
-      - test_nginx_config
+    needs: publish
     runs-on: ubuntu-latest
+    # Only deploy when semantic-release published a new version (i.e. a fix or feat commit)
     if: |
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+      always() && (
+        github.event_name == 'workflow_dispatch' ||
+        (needs.publish.outputs.new_release_published == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main')
+      )
     permissions:
       deployments: write
     steps:
       - name: Deploy
-        uses: ffflorian/actions/coolify-deploy@f8070e5f9170b13093aca954db7070e8e241355a
+        uses: ffflorian/actions/coolify-deploy@83b8d7dce00aa38dea675be1e8174b5d46aae343
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           environment: frontend-production
@@ -195,18 +225,21 @@ jobs:
 
   deploy_backend:
     name: Deploy latest backend image
-    needs:
-      - build_backend_dockerfile
+    needs: publish
     runs-on: ubuntu-latest
+    # Only deploy when semantic-release published a new version (i.e. a fix or feat commit)
     if: |
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+      always() && (
+        github.event_name == 'workflow_dispatch' ||
+        (needs.publish.outputs.new_release_published == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main')
+      )
     permissions:
       deployments: write
     steps:
       - name: Deploy
-        uses: ffflorian/actions/coolify-deploy@f8070e5f9170b13093aca954db7070e8e241355a
+        uses: ffflorian/actions/coolify-deploy@83b8d7dce00aa38dea675be1e8174b5d46aae343
         with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           environment: backend-production
           domain: ${{ secrets.COOLIFY_DOMAIN }}
           token: ${{ secrets.COOLIFY_TOKEN }}

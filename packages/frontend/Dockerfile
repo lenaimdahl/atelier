@@ -11,9 +11,8 @@ RUN pnpm install --frozen-lockfile
 
 COPY packages/frontend packages/frontend
 COPY packages/bookshelf packages/bookshelf
-ARG VITE_API_URL
-RUN if [ -z "$VITE_API_URL" ]; then echo "VITE_API_URL build arg is required" >&2; exit 1; fi \
-    && pnpm --filter atelier build
+COPY packages/.env.production packages/.env.production
+RUN pnpm --filter atelier build
 
 FROM nginxinc/nginx-unprivileged:1.31.3-alpine-slim
 
@@ -23,10 +22,7 @@ USER root
 RUN apk upgrade --no-cache
 USER 101
 
-ARG VITE_API_URL
-ENV API_ORIGIN=${VITE_API_URL}
-
-COPY packages/frontend/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY packages/frontend/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/packages/frontend/dist /usr/share/nginx/html
 
 EXPOSE 8080
