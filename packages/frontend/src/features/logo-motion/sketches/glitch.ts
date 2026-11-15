@@ -1,7 +1,7 @@
 import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, LOGO_TEXT, type Sketch } from "src/features/logo-motion/logo";
 
-export const drawGlitch: Sketch = (p, container) => {
+export const drawGlitch: Sketch = (p, container, now) => {
   const cursorBlink = 550;
   const startBlinks = 2;
   const startPause = startBlinks * 2 * cursorBlink;
@@ -47,8 +47,6 @@ export const drawGlitch: Sketch = (p, container) => {
   const flyStart = glitchStart + glitchDuration + flyPause;
   const flyEnd = flyStart + (iconPieces.length - 1) * flyStagger + flyDuration;
   const loopDuration = flyEnd + holdDuration + fadeOutDuration;
-
-  let reduceMotion = false;
 
   const drawLettering = (typedCount: number, showCursor: boolean, color = COLORS[0], shiftX = 0, shiftY = 0) => {
     const context = p.drawingContext as CanvasRenderingContext2D;
@@ -117,16 +115,12 @@ export const drawGlitch: Sketch = (p, container) => {
 
   p.setup = () => {
     p.createCanvas(container.clientWidth, container.clientHeight);
-    reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      p.noLoop();
-    }
   };
 
   p.draw = () => {
     p.clear();
 
-    const time = reduceMotion ? flyEnd : p.millis() % loopDuration;
+    const time = now() % loopDuration;
     const isTyping = time >= startPause && time < typingEnd;
     const blinkStart = time < startPause ? 0 : typingEnd;
     const isCursorOn = isTyping || Math.floor((time - blinkStart) / cursorBlink) % 2 === 0;
@@ -135,7 +129,7 @@ export const drawGlitch: Sketch = (p, container) => {
       const typedCount = keystrokeTimes.filter((keystrokeTime) => time >= keystrokeTime).length;
       drawLettering(typedCount, isCursorOn);
     } else if (time < glitchStart + glitchDuration) {
-      const isFlickerOn = Math.sin(p.millis() * 0.047) > -0.4;
+      const isFlickerOn = Math.sin(now() * 0.047) > -0.4;
       if (isFlickerOn) {
         drawGlitchedLettering();
       } else {
@@ -152,4 +146,6 @@ export const drawGlitch: Sketch = (p, container) => {
       p.rect(0, lineY, p.width, 1);
     }
   };
+
+  return { loopDuration, stillTime: flyEnd };
 };

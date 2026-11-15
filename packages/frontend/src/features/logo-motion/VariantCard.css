@@ -28,3 +28,23 @@
   font-size: 0.8rem;
   line-height: 1.6;
 }
+
+.logo-motion-download {
+  margin-top: 14px;
+  padding: 6px 10px;
+  border: 1px solid var(--frame-line);
+  background: transparent;
+  color: var(--frame-text);
+  font: 0.62rem Hack, monospace;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.logo-motion-download:hover:not(:disabled) {
+  border-color: var(--frame-accent);
+}
+
+.logo-motion-download:disabled {
+  color: var(--frame-muted);
+  cursor: progress;
+}

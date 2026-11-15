@@ -1,7 +1,7 @@
 import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, type Sketch } from "src/features/logo-motion/logo";
 
-export const drawAssembly: Sketch = (p, container) => {
+export const drawAssembly: Sketch = (p, container, now) => {
   const pieceDuration = 700;
   const pieceDelay = 400;
   const holdDuration = 1800;
@@ -11,14 +11,8 @@ export const drawAssembly: Sketch = (p, container) => {
   const pieces = LOGO_ICON.paths.map((path) => new Path2D(path));
   const buildDuration = (pieces.length - 1) * pieceDelay + pieceDuration;
   const loopDuration = buildDuration + holdDuration + fadeDuration;
-  let reduceMotion = false;
-
   p.setup = () => {
     p.createCanvas(container.clientWidth, container.clientHeight);
-    reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      p.noLoop();
-    }
   };
 
   p.draw = () => {
@@ -34,7 +28,7 @@ export const drawAssembly: Sketch = (p, container) => {
       context.stroke(piece);
     }
 
-    const time = reduceMotion ? buildDuration : p.millis() % loopDuration;
+    const time = now() % loopDuration;
     const fadeOut = 1 - p.constrain((time - buildDuration - holdDuration) / fadeDuration, 0, 1);
 
     pieces.forEach((piece, index) => {
@@ -50,4 +44,6 @@ export const drawAssembly: Sketch = (p, container) => {
       context.restore();
     });
   };
+
+  return { loopDuration, stillTime: buildDuration };
 };

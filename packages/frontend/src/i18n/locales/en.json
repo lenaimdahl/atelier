@@ -132,6 +132,8 @@
       "eyebrow": "ATELIER / 40C3 LOGO MOTION",
       "title": "LOGO IN MOTION_",
       "description": "One logo, three moods. I took the 40C3 logo apart and set it in motion with code. Work in progress, so expect a little flicker.",
+      "downloadGif": "Download GIF",
+      "savingGif": "Creating GIF...",
       "variants": {
         "ledWall": {
           "title": "LED WALL",

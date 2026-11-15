@@ -2,7 +2,7 @@ import type p5 from "p5";
 import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, type Sketch } from "src/features/logo-motion/logo";
 
-export const drawLed: Sketch = (p, container) => {
+export const drawLed: Sketch = (p, container, now) => {
   const spacing = 8;
   const dotSize = 5;
   const bandWidth = 30;
@@ -13,9 +13,6 @@ export const drawLed: Sketch = (p, container) => {
 
   p.setup = () => {
     p.createCanvas(container.clientWidth, container.clientHeight);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      p.noLoop();
-    }
     ledColors = COLORS.map((color) => p.color(color));
 
     const { scale, x, y } = fitLogo(LOGO_ICON, p);
@@ -47,7 +44,7 @@ export const drawLed: Sketch = (p, container) => {
     p.clear();
     p.noStroke();
 
-    const shift = ((p.millis() % loopDuration) / loopDuration) * colorCycle;
+    const shift = ((now() % loopDuration) / loopDuration) * colorCycle;
 
     for (const dot of dots) {
       const band = Math.floor((dot.x + dot.y - shift + colorCycle) / bandWidth);
@@ -55,4 +52,6 @@ export const drawLed: Sketch = (p, container) => {
       p.circle(dot.x, dot.y, dotSize);
     }
   };
+
+  return { loopDuration, stillTime: 0 };
 };
