@@ -43,7 +43,15 @@ export const drawSignalNoise: Sketch = (p, now) => {
 
   let rows: { top: number; height: number; threshold: number }[] = [];
 
-  const drawLettering = (typedCount: number, showCursor: boolean, color = GREEN, shiftX = 0, shiftY = 0) => {
+  type Layer = { color?: string; shiftX?: number; shiftY?: number };
+
+  const drawLettering = ({
+    color = GREEN,
+    shiftX = 0,
+    shiftY = 0,
+    typedCount = LETTER_COUNT,
+    showCursor = false,
+  }: Layer & { typedCount?: number; showCursor?: boolean } = {}) => {
     const context = p.drawingContext as CanvasRenderingContext2D;
     const { scale, x, y } = fitLogo(lettering, p);
 
@@ -66,7 +74,7 @@ export const drawSignalNoise: Sketch = (p, now) => {
     context.restore();
   };
 
-  const drawIcon = (color = GREEN, shiftX = 0, shiftY = 0) => {
+  const drawIcon = ({ color = GREEN, shiftX = 0, shiftY = 0 }: Layer = {}) => {
     const context = p.drawingContext as CanvasRenderingContext2D;
     const { scale, x, y } = fitLogo(LOGO_ICON, p);
 
@@ -80,16 +88,12 @@ export const drawSignalNoise: Sketch = (p, now) => {
     context.restore();
   };
 
-  const drawAllLetters = (color: string, shiftX: number, shiftY: number) => {
-    drawLettering(letterPieces.length, false, color, shiftX, shiftY);
-  };
-
   const drawSignal = (time: number, logoShare: number, intensity: number) => {
     const context = p.drawingContext as CanvasRenderingContext2D;
 
     p.randomSeed(Math.floor(time / glitchStep));
     for (const row of rows) {
-      const drawShape = row.threshold < logoShare ? drawIcon : drawAllLetters;
+      const drawShape = row.threshold < logoShare ? drawIcon : drawLettering;
       const shift = p.random(-1, 1) * sliceJitter * p.width * intensity;
       const jitter = () => p.random(-1, 1) * colorJitter * p.width * intensity;
 
@@ -97,14 +101,14 @@ export const drawSignalNoise: Sketch = (p, now) => {
       context.beginPath();
       context.rect(0, row.top, p.width, row.height);
       context.clip();
-      drawShape(GREEN, shift, 0);
+      drawShape({ shiftX: shift });
       if (intensity > 0) {
         p.blendMode(p.ADD);
         context.globalAlpha = intensity * 0.8;
-        drawShape(COLORS[4], shift + jitter(), 0);
-        drawShape(COLORS[1], shift + jitter(), jitter() * 0.3);
+        drawShape({ color: COLORS[4], shiftX: shift + jitter() });
+        drawShape({ color: COLORS[1], shiftX: shift + jitter(), shiftY: jitter() * 0.3 });
         context.globalAlpha = intensity * 0.5;
-        drawShape(COLORS[7], shift + jitter(), 0);
+        drawShape({ color: COLORS[7], shiftX: shift + jitter() });
         p.blendMode(p.BLEND);
       }
       context.restore();
@@ -130,7 +134,7 @@ export const drawSignalNoise: Sketch = (p, now) => {
 
     if (time < takeoverStart) {
       const typedCount = keystrokeTimes.filter((keystrokeTime) => time >= keystrokeTime).length;
-      drawLettering(typedCount, isCursorOn);
+      drawLettering({ typedCount, showCursor: isCursorOn });
     } else if (time < takeoverEnd) {
       const progress = (time - takeoverStart) / takeoverDuration;
       const isFlickerOn = Math.sin(time * 0.047) > -0.4;

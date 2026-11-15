@@ -129,13 +129,13 @@ export const drawEye: Sketch = (p, now) => {
 
   const caughtSteps = gazeTargets.flatMap((target, index) => (beamProximity(target) > 0.5 ? [index] : []));
 
-  const caughtAt = (time: number, delayIn: number, delayOut: number, duration: number) =>
+  const caughtAt = (time: number, { delayIn = 0, delayOut = 0, fade }: { delayIn?: number; delayOut?: number; fade: number }) =>
     Math.max(
       0,
       ...caughtSteps.map((step) => {
         const beamArrives = step * stepDuration + lookDuration / 2;
         const beamLeaves = beamArrives + stepDuration;
-        return smooth((time - beamArrives - delayIn) / duration) * (1 - smooth((time - beamLeaves - delayOut) / duration));
+        return smooth((time - beamArrives - delayIn) / fade) * (1 - smooth((time - beamLeaves - delayOut) / fade));
       }),
     );
 
@@ -157,8 +157,8 @@ export const drawEye: Sketch = (p, now) => {
     const irisY = gaze.y * maxGaze.y;
     const visibility = Math.min(1, Math.hypot(gaze.x, gaze.y) * 1.4) * (1 - closed);
     const direction = Math.atan2(gaze.y, gaze.x);
-    const lit = caughtAt(time, 0, 0, lightFade) * (1 - closed);
-    const duck = caughtAt(time, reactionDelay, comeOutDelay, duckDuration);
+    const lit = caughtAt(time, { fade: lightFade }) * (1 - closed);
+    const duck = caughtAt(time, { delayIn: reactionDelay, delayOut: comeOutDelay, fade: duckDuration });
 
     context.save();
     context.translate(x, y);
