@@ -1,8 +1,8 @@
 import { COLORS } from "src/features/40c3/palette";
-import { fitLogo, LOGO_ICON } from "src/features/logo-motion/logo";
+import { logoGridPoints } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
-export const drawBinary: Sketch = (p, container, now) => {
+export const drawBinary: Sketch = (p, now) => {
   const spacing = { x: 6, y: 10 };
   const fontSize = 10;
   const bandWidth = 60;
@@ -11,7 +11,7 @@ export const drawBinary: Sketch = (p, container, now) => {
   const brightLevels = 8;
   const green = [1, 3, 5].map((index) => parseInt(COLORS[0].slice(index, index + 2), 16));
   const brightGreen = [220, 255, 190];
-  const digits: { x: number; y: number; start: number; phase: number; flipInterval: number }[] = [];
+  let digits: { x: number; y: number; start: number; phase: number; flipInterval: number }[] = [];
 
   const digitColors = Array.from({ length: brightLevels + 1 }, (_, level) => {
     const brightness = level / brightLevels;
@@ -22,37 +22,10 @@ export const drawBinary: Sketch = (p, container, now) => {
   });
 
   p.setup = () => {
-    p.createCanvas(container.clientWidth, container.clientHeight);
-
-    const { scale, x, y } = fitLogo(LOGO_ICON, p);
-    p.translate(x, y);
-    p.scale(scale);
-
-    const context = p.drawingContext as CanvasRenderingContext2D;
-    const pieces = LOGO_ICON.paths.map((path) => new Path2D(path));
-    const density = p.pixelDensity();
-
-    const isInsideLogo = (pointX: number, pointY: number) =>
-      pieces.some((piece) => context.isPointInPath(piece, pointX * density, pointY * density));
-
-    const gridPositions = (size: number, step: number) =>
-      Array.from({ length: Math.floor(size / step) }, (_, index) => step / 2 + index * step);
-
-    const gridPoints = gridPositions(p.width, spacing.x).flatMap((gridX) =>
-      gridPositions(p.height, spacing.y).map((gridY) => ({ x: gridX, y: gridY })),
-    );
-
-    for (const point of gridPoints) {
-      if (isInsideLogo(point.x, point.y)) {
-        const flipInterval: number = p.random(flipIntervals);
-        digits.push({
-          ...point,
-          start: p.random() < 0.5 ? 0 : 1,
-          phase: p.random(flipInterval),
-          flipInterval,
-        });
-      }
-    }
+    digits = logoGridPoints(p, spacing.x, spacing.y).map(({ x, y }) => {
+      const flipInterval: number = p.random(flipIntervals);
+      return { x, y, start: p.random() < 0.5 ? 0 : 1, phase: p.random(flipInterval), flipInterval };
+    });
   };
 
   p.draw = () => {

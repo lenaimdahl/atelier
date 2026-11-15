@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import p5 from "p5";
 
-export type Sketch = (p: p5, container: HTMLElement, now: () => number) => { loopDuration: number; stillTime: number };
+export type Sketch = (p: p5, now: () => number) => { loopDuration: number; stillTime: number };
 
 const GIF_FRAME_RATE = 25;
 
@@ -50,12 +50,13 @@ export function useP5Sketch(ref: RefObject<HTMLElement | null>, sketch: Sketch, 
         return p.millis();
       };
 
-      const timing = sketch(p, container, now);
+      const timing = sketch(p, now);
       state.loopDuration = timing.loopDuration;
       state.stillTime = timing.stillTime;
 
       const userSetup = p.setup;
       p.setup = async () => {
+        p.createCanvas(container.clientWidth, container.clientHeight);
         await userSetup?.();
         p.describe(description);
         if (reduceMotion) {

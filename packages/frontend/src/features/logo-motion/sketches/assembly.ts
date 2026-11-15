@@ -2,7 +2,7 @@ import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
-export const drawAssembly: Sketch = (p, container, now) => {
+export const drawAssembly: Sketch = (p, now) => {
   const pieceDuration = 700;
   const pieceDelay = 400;
   const holdDuration = 1800;
@@ -12,10 +12,6 @@ export const drawAssembly: Sketch = (p, container, now) => {
   const pieces = LOGO_ICON.paths.map((path) => new Path2D(path));
   const buildDuration = (pieces.length - 1) * pieceDelay + pieceDuration;
   const loopDuration = buildDuration + holdDuration + fadeDuration;
-  p.setup = () => {
-    p.createCanvas(container.clientWidth, container.clientHeight);
-  };
-
   p.draw = () => {
     p.clear();
     const { scale, x, y } = fitLogo(LOGO_ICON, p);

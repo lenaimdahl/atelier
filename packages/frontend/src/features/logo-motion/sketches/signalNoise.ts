@@ -1,8 +1,8 @@
 import { COLORS } from "src/features/40c3/palette";
-import { fitLogo, LETTER_COUNT, LOGO_ICON, LOGO_TEXT } from "src/features/logo-motion/logo";
+import { fitLogo, LETTER_COUNT, LOGO_ICON, LOGO_TEXT, smooth } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
-export const drawSignalNoise: Sketch = (p, container, now) => {
+export const drawSignalNoise: Sketch = (p, now) => {
   const cursorBlink = 450;
   const startBlinks = 2;
   const startPause = startBlinks * 2 * cursorBlink;
@@ -42,11 +42,6 @@ export const drawSignalNoise: Sketch = (p, container, now) => {
   const loopDuration = takeoverEnd + holdDuration + fadeOutDuration;
 
   let rows: { top: number; height: number; threshold: number }[] = [];
-
-  const smooth = (value: number) => {
-    const clamped = p.constrain(value, 0, 1);
-    return clamped * clamped * (3 - 2 * clamped);
-  };
 
   const drawLettering = (typedCount: number, showCursor: boolean, color = COLORS[0], shiftX = 0, shiftY = 0) => {
     const context = p.drawingContext as CanvasRenderingContext2D;
@@ -117,8 +112,6 @@ export const drawSignalNoise: Sketch = (p, container, now) => {
   };
 
   p.setup = () => {
-    p.createCanvas(container.clientWidth, container.clientHeight);
-
     rows = [];
     for (let top = 0; top < p.height; ) {
       const height = p.random(p.height * 0.025, p.height * 0.09);

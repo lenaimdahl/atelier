@@ -3,7 +3,7 @@ import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, LOGO_TEXT } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
-export const drawTileFlip: Sketch = (p, container, now) => {
+export const drawTileFlip: Sketch = (p, now) => {
   const columns = 10;
   const rows = 8;
   const tileGap = 2;
@@ -29,7 +29,6 @@ export const drawTileFlip: Sketch = (p, container, now) => {
   };
 
   p.setup = () => {
-    p.createCanvas(container.clientWidth, container.clientHeight);
     faces = [drawLogoInto(LOGO_ICON), drawLogoInto(LOGO_TEXT)];
   };
 

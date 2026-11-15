@@ -1,8 +1,8 @@
 import { COLORS } from "src/features/40c3/palette";
-import { CIRCLE_PATH_INDEX, fitLogo, LETTER_COUNT, LOGO_TEXT } from "src/features/logo-motion/logo";
+import { CIRCLE_PATH_INDEX, fitLogo, LETTER_COUNT, LOGO_TEXT, smooth } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
-export const drawEye: Sketch = (p, container, now) => {
+export const drawEye: Sketch = (p, now) => {
   const lookDuration = 400;
   const holdDuration = 1000;
   const blinkAt = 4600;
@@ -55,11 +55,6 @@ export const drawEye: Sketch = (p, container, now) => {
   outsideLastLetter.rect(0, 0, area.width, area.height);
   outsideLastLetter.addPath(pieces[LETTER_COUNT - 1]);
   const figureDirection = Math.atan2(figure.ground - 6 - circle.y, figure.x - circle.x);
-
-  const smooth = (value: number) => {
-    const clamped = p.constrain(value, 0, 1);
-    return clamped * clamped * (3 - 2 * clamped);
-  };
 
   const gazeAt = (time: number) => {
     const step = Math.floor(time / stepDuration);
@@ -148,10 +143,6 @@ export const drawEye: Sketch = (p, container, now) => {
     context.beginPath();
     context.arc(centerX, centerY, radius, 0, Math.PI * 2);
     context.fill();
-  };
-
-  p.setup = () => {
-    p.createCanvas(container.clientWidth, container.clientHeight);
   };
 
   p.draw = () => {
