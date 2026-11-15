@@ -145,21 +145,10 @@ export const drawEye: Sketch = (p, now) => {
     context.fill();
   };
 
-  p.draw = () => {
-    p.clear();
-    const context = p.drawingContext as CanvasRenderingContext2D;
-    const { scale, x, y } = fitLogo(area, p);
-    const time = now() % loopDuration;
-    const gaze = gazeAt(time);
-    const blink = (time - blinkAt) / blinkDuration;
-    const closed = blink >= 0 && blink <= 1 ? 1 - Math.abs(blink * 2 - 1) : 0;
-    const irisX = gaze.x * maxGaze.x;
-    const irisY = gaze.y * maxGaze.y;
-    const visibility = Math.min(1, Math.hypot(gaze.x, gaze.y) * 1.4) * (1 - closed);
-    const direction = Math.atan2(gaze.y, gaze.x);
-    const lit = caughtAt(time, { fade: lightFade }) * (1 - closed);
-    const duck = caughtAt(time, { delayIn: reactionDelay, delayOut: comeOutDelay, fade: duckDuration });
+  type Fit = ReturnType<typeof fitLogo>;
+  type Point = { x: number; y: number };
 
+  const drawLettering = (context: CanvasRenderingContext2D, { scale, x, y }: Fit) => {
     context.save();
     context.translate(x, y);
     context.scale(scale, scale);
@@ -168,37 +157,47 @@ export const drawEye: Sketch = (p, now) => {
       context.fill(piece);
     }
     context.restore();
+  };
 
-    if (visibility > 0) {
-      const originX = x + (circle.x + irisX) * scale;
-      const originY = y + (circle.y + irisY) * scale;
-      const length = Math.hypot(p.width, p.height);
-      const gradient = context.createLinearGradient(
-        originX,
-        originY,
-        originX + Math.cos(direction) * length,
-        originY + Math.sin(direction) * length,
-      );
-      gradient.addColorStop(0, `rgba(${light}, ${beamStrength * visibility})`);
-      gradient.addColorStop(0.9, `rgba(${light}, 0)`);
+  const drawBeam = (
+    context: CanvasRenderingContext2D,
+    { scale, x, y }: Fit,
+    { iris, direction, strength }: { iris: Point; direction: number; strength: number },
+  ) => {
+    const originX = x + (circle.x + iris.x) * scale;
+    const originY = y + (circle.y + iris.y) * scale;
+    const length = Math.hypot(p.width, p.height);
+    const gradient = context.createLinearGradient(
+      originX,
+      originY,
+      originX + Math.cos(direction) * length,
+      originY + Math.sin(direction) * length,
+    );
+    gradient.addColorStop(0, `rgba(${light}, ${beamStrength * strength})`);
+    gradient.addColorStop(0.9, `rgba(${light}, 0)`);
 
-      context.save();
-      context.fillStyle = gradient;
-      context.beginPath();
-      context.moveTo(originX, originY);
-      context.lineTo(
-        originX + Math.cos(direction - beamSpread) * length,
-        originY + Math.sin(direction - beamSpread) * length,
-      );
-      context.lineTo(
-        originX + Math.cos(direction + beamSpread) * length,
-        originY + Math.sin(direction + beamSpread) * length,
-      );
-      context.closePath();
-      context.fill();
-      context.restore();
-    }
+    context.save();
+    context.fillStyle = gradient;
+    context.beginPath();
+    context.moveTo(originX, originY);
+    context.lineTo(
+      originX + Math.cos(direction - beamSpread) * length,
+      originY + Math.sin(direction - beamSpread) * length,
+    );
+    context.lineTo(
+      originX + Math.cos(direction + beamSpread) * length,
+      originY + Math.sin(direction + beamSpread) * length,
+    );
+    context.closePath();
+    context.fill();
+    context.restore();
+  };
 
+  const drawEyeball = (
+    context: CanvasRenderingContext2D,
+    { scale, x, y }: Fit,
+    { iris, closed }: { iris: Point; closed: number },
+  ) => {
     context.save();
     context.translate(x, y);
     context.scale(scale, scale);
@@ -212,17 +211,21 @@ export const drawEye: Sketch = (p, now) => {
 
     context.fillStyle = eyeWhite;
     context.fill(eyeShape);
-    context.save();
     context.clip(eyeShape);
     context.fillStyle = irisColor;
-    fillCircle(context, irisX, irisY, irisRadius);
+    fillCircle(context, iris.x, iris.y, irisRadius);
     context.fillStyle = BACKGROUND;
-    fillCircle(context, irisX, irisY, pupilRadius);
+    fillCircle(context, iris.x, iris.y, pupilRadius);
     context.fillStyle = "#ffffff";
-    fillCircle(context, irisX - 1.1, irisY - 1.1, highlightRadius);
+    fillCircle(context, iris.x - 1.1, iris.y - 1.1, highlightRadius);
     context.restore();
-    context.restore();
+  };
 
+  const drawHidingFigure = (
+    context: CanvasRenderingContext2D,
+    { scale, x, y }: Fit,
+    { duck, lit }: { duck: number; lit: number },
+  ) => {
     context.save();
     context.translate(x, y);
     context.scale(scale, scale);
@@ -233,6 +236,27 @@ export const drawEye: Sketch = (p, now) => {
     const [red, green, blue] = figureColor.map((value) => Math.round(value * (1 - lit)));
     drawFigure(context, `rgb(${red}, ${green}, ${blue})`, 0);
     context.restore();
+  };
+
+  p.draw = () => {
+    p.clear();
+    const context = p.drawingContext as CanvasRenderingContext2D;
+    const fit = fitLogo(area, p);
+    const time = now() % loopDuration;
+    const gaze = gazeAt(time);
+    const blink = (time - blinkAt) / blinkDuration;
+    const closed = blink >= 0 && blink <= 1 ? 1 - Math.abs(blink * 2 - 1) : 0;
+    const iris = { x: gaze.x * maxGaze.x, y: gaze.y * maxGaze.y };
+    const visibility = Math.min(1, Math.hypot(gaze.x, gaze.y) * 1.4) * (1 - closed);
+    const lit = caughtAt(time, { fade: lightFade }) * (1 - closed);
+    const duck = caughtAt(time, { delayIn: reactionDelay, delayOut: comeOutDelay, fade: duckDuration });
+
+    drawLettering(context, fit);
+    if (visibility > 0) {
+      drawBeam(context, fit, { iris, direction: Math.atan2(gaze.y, gaze.x), strength: visibility });
+    }
+    drawEyeball(context, fit, { iris, closed });
+    drawHidingFigure(context, fit, { duck, lit });
   };
 
   return { loopDuration, stillTime: lookDuration };
