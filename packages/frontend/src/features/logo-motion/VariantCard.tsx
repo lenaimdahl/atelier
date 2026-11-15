@@ -5,30 +5,30 @@ import { useP5Sketch, type Sketch } from "src/features/logo-motion/logo";
 import { drawAssembly } from "src/features/logo-motion/sketches/assembly";
 import { drawBinary } from "src/features/logo-motion/sketches/binary";
 import { drawEye } from "src/features/logo-motion/sketches/eye";
-import { drawGlitch } from "src/features/logo-motion/sketches/glitch";
-import { drawLed } from "src/features/logo-motion/sketches/ledWall";
-import { drawTiles } from "src/features/logo-motion/sketches/tiles";
+import { drawLedWall } from "src/features/logo-motion/sketches/ledWall";
+import { drawSignalNoise } from "src/features/logo-motion/sketches/signalNoise";
+import { drawTileFlip } from "src/features/logo-motion/sketches/tileFlip";
 
 export interface VariantCardProps {
-    variant: "ledWall" | "assembly" | "glitch" | "binary" | "tiles" | "eye";
+    variant: "signalNoise" | "binary" | "eye" | "tileFlip" | "assembly" | "ledWall";
 }
 
 const SKETCHES: Record<VariantCardProps["variant"], Sketch> = {
-  ledWall: drawLed,
-  assembly: drawAssembly,
-  glitch: drawGlitch,
+  signalNoise: drawSignalNoise,
   binary: drawBinary,
-  tiles: drawTiles,
   eye: drawEye,
+  tileFlip: drawTileFlip,
+  assembly: drawAssembly,
+  ledWall: drawLedWall,
 };
 
 const GIF_NAMES: Record<VariantCardProps["variant"], string> = {
-  ledWall: "40c3-led-wall",
-  assembly: "40c3-assembly",
-  glitch: "40c3-signal-noise",
+  signalNoise: "40c3-signal-noise",
   binary: "40c3-binary",
-  tiles: "40c3-tile-flip",
   eye: "40c3-eye",
+  tileFlip: "40c3-tile-flip",
+  assembly: "40c3-assembly",
+  ledWall: "40c3-led-wall",
 };
 
 export const VariantCard = ({ variant }: VariantCardProps) => {

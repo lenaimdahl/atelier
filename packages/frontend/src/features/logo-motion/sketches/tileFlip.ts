@@ -2,7 +2,7 @@ import type p5 from "p5";
 import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, LOGO_TEXT, type Sketch } from "src/features/logo-motion/logo";
 
-export const drawTiles: Sketch = (p, container, now) => {
+export const drawTileFlip: Sketch = (p, container, now) => {
   const columns = 10;
   const rows = 8;
   const tileGap = 2;

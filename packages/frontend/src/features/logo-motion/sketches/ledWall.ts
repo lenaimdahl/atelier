@@ -2,7 +2,7 @@ import type p5 from "p5";
 import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, type Sketch } from "src/features/logo-motion/logo";
 
-export const drawLed: Sketch = (p, container, now) => {
+export const drawLedWall: Sketch = (p, container, now) => {
   const spacing = 8;
   const dotSize = 5;
   const bandWidth = 30;

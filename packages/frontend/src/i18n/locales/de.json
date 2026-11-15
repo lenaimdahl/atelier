@@ -135,17 +135,7 @@
       "downloadGif": "GIF herunterladen",
       "savingGif": "GIF wird erstellt...",
       "variants": {
-        "ledWall": {
-          "title": "LED-WAND",
-          "imageLabel": "Das 40C3-Logo als Raster aus Punkten, über das diagonal Farbstreifen laufen.",
-          "description": "Jeder Punkt ist eine kleine Lampe. Eine Farbwelle rollt über das Logo und hört einfach nicht auf."
-        },
-        "assembly": {
-          "title": "MONTAGE",
-          "imageLabel": "Das 40C3-Logo, das sich Teil für Teil über seiner dunklen Kontur zusammensetzt.",
-          "description": "Teil für Teil gleitet das Logo an seinen Platz. Wie ein Möbel zum Selbstaufbauen, nur ohne Schrauben."
-        },
-        "glitch": {
+        "signalNoise": {
           "title": "STÖRSIGNAL",
           "imageLabel": "Das 40C3-Logo in Grün, das kurz in verschobene Streifen und Farben zerfällt.",
           "description": "Meistens ruhig, dann bricht kurz das Signal weg. Farben verrutschen, Streifen springen, und das Logo fängt sich wieder."
@@ -155,15 +145,25 @@
           "imageLabel": "Das 40C3-Logo aus grünen Nullen und Einsen, über das diagonal ein helles Band läuft.",
           "description": "Das Logo aus Nullen und Einsen. Jede Ziffer kippt immer wieder, und eine helle Welle läuft durch den Code."
         },
-        "tiles": {
-          "title": "KACHELN",
-          "imageLabel": "Ein Raster aus Kacheln, die in einer diagonalen Welle umklappen und zwischen dem 40C3-Logo und dem MODEL_-CITIZENS-Logo wechseln.",
-          "description": "Das Logo auf einer Wand aus Kacheln. Eine Welle dreht jede Kachel um, aus dem 40C3-Logo wird MODEL_ CITIZENS, und dann dreht sie zurück."
-        },
         "eye": {
           "title": "DAS AUGE",
           "imageLabel": "Das MODEL_-CITIZENS-Logo mit einem Auge im Symbol, das einen suchenden Lichtkegel wirft, während sich neben dem letzten Buchstaben eine schwarze Schattenfigur versteckt.",
           "description": "Der Kreis im Symbol wird zum Auge. Es schaut sich um und lässt sein Licht über die Karte wandern, und neben dem letzten Buchstaben duckt sich jemand weg."
+        },
+        "tileFlip": {
+          "title": "KACHELN",
+          "imageLabel": "Ein Raster aus Kacheln, die in einer diagonalen Welle umklappen und zwischen dem 40C3-Logo und dem MODEL_-CITIZENS-Logo wechseln.",
+          "description": "Das Logo auf einer Wand aus Kacheln. Eine Welle dreht jede Kachel um, aus dem 40C3-Logo wird MODEL_ CITIZENS, und dann dreht sie zurück."
+        },
+        "assembly": {
+          "title": "MONTAGE",
+          "imageLabel": "Das 40C3-Logo, das sich Teil für Teil über seiner dunklen Kontur zusammensetzt.",
+          "description": "Teil für Teil gleitet das Logo an seinen Platz. Wie ein Möbel zum Selbstaufbauen, nur ohne Schrauben."
+        },
+        "ledWall": {
+          "title": "LED-WAND",
+          "imageLabel": "Das 40C3-Logo als Raster aus Punkten, über das diagonal Farbstreifen laufen.",
+          "description": "Jeder Punkt ist eine kleine Lampe. Eine Farbwelle rollt über das Logo und hört einfach nicht auf."
         }
       }
     }

@@ -1,7 +1,7 @@
 import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, LOGO_TEXT, type Sketch } from "src/features/logo-motion/logo";
 
-export const drawGlitch: Sketch = (p, container, now) => {
+export const drawSignalNoise: Sketch = (p, container, now) => {
   const cursorBlink = 450;
   const startBlinks = 2;
   const startPause = startBlinks * 2 * cursorBlink;
@@ -139,7 +139,7 @@ export const drawGlitch: Sketch = (p, container, now) => {
       drawLettering(typedCount, isCursorOn);
     } else if (time < takeoverEnd) {
       const progress = (time - takeoverStart) / takeoverDuration;
-      const isFlickerOn = Math.sin(now() * 0.047) > -0.4;
+      const isFlickerOn = Math.sin(time * 0.047) > -0.4;
       const logoShare = smooth(progress / 0.85);
       const intensity = smooth(progress / 0.1) * (1 - smooth((progress - 0.6) / 0.4)) * (isFlickerOn ? 1 : 0);
       drawSignal(time, logoShare, intensity);
