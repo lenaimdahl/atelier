@@ -4,12 +4,13 @@ import { useTranslation } from "react-i18next";
 import { useP5Sketch, type Sketch } from "src/features/logo-motion/logo";
 import { drawAssembly } from "src/features/logo-motion/sketches/assembly";
 import { drawBinary } from "src/features/logo-motion/sketches/binary";
+import { drawEye } from "src/features/logo-motion/sketches/eye";
 import { drawGlitch } from "src/features/logo-motion/sketches/glitch";
 import { drawLed } from "src/features/logo-motion/sketches/ledWall";
 import { drawTiles } from "src/features/logo-motion/sketches/tiles";
 
 export interface VariantCardProps {
-    variant: "ledWall" | "assembly" | "glitch" | "binary" | "tiles";
+    variant: "ledWall" | "assembly" | "glitch" | "binary" | "tiles" | "eye";
 }
 
 const SKETCHES: Record<VariantCardProps["variant"], Sketch> = {
@@ -18,6 +19,7 @@ const SKETCHES: Record<VariantCardProps["variant"], Sketch> = {
   glitch: drawGlitch,
   binary: drawBinary,
   tiles: drawTiles,
+  eye: drawEye,
 };
 
 const GIF_NAMES: Record<VariantCardProps["variant"], string> = {
@@ -26,6 +28,7 @@ const GIF_NAMES: Record<VariantCardProps["variant"], string> = {
   glitch: "40c3-signal-noise",
   binary: "40c3-binary",
   tiles: "40c3-tile-flip",
+  eye: "40c3-eye",
 };
 
 export const VariantCard = ({ variant }: VariantCardProps) => {

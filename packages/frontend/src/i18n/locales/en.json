@@ -159,6 +159,11 @@
           "title": "TILE FLIP",
           "imageLabel": "A grid of tiles flipping over in a diagonal wave, switching between the 40C3 logo and the MODEL_ CITIZENS logo.",
           "description": "The logo on a wall of tiles. A wave turns every tile over, the 40C3 logo becomes MODEL_ CITIZENS, and then it turns back."
+        },
+        "eye": {
+          "title": "THE EYE",
+          "imageLabel": "The MODEL_ CITIZENS logo with an eye in its emblem that casts a searching beam of light, while a black shadow figure hides beside the last letter.",
+          "description": "The circle in the emblem opens up as an eye. It looks around and sweeps its light across the card, and someone next to the last letter ducks out of sight."
         }
       }
     }

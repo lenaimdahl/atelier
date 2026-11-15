@@ -159,6 +159,11 @@
           "title": "KACHELN",
           "imageLabel": "Ein Raster aus Kacheln, die in einer diagonalen Welle umklappen und zwischen dem 40C3-Logo und dem MODEL_-CITIZENS-Logo wechseln.",
           "description": "Das Logo auf einer Wand aus Kacheln. Eine Welle dreht jede Kachel um, aus dem 40C3-Logo wird MODEL_ CITIZENS, und dann dreht sie zurück."
+        },
+        "eye": {
+          "title": "DAS AUGE",
+          "imageLabel": "Das MODEL_-CITIZENS-Logo mit einem Auge im Symbol, das einen suchenden Lichtkegel wirft, während sich neben dem letzten Buchstaben eine schwarze Schattenfigur versteckt.",
+          "description": "Der Kreis im Symbol wird zum Auge. Es schaut sich um und lässt sein Licht über die Karte wandern, und neben dem letzten Buchstaben duckt sich jemand weg."
         }
       }
     }
