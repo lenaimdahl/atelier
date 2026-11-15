@@ -2,20 +2,20 @@ import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, LOGO_TEXT, type Sketch } from "src/features/logo-motion/logo";
 
 export const drawGlitch: Sketch = (p, container, now) => {
-  const cursorBlink = 550;
+  const cursorBlink = 450;
   const startBlinks = 2;
   const startPause = startBlinks * 2 * cursorBlink;
-  const keystrokeDelays = [380, 240, 300, 220, 330, 420, 900, 310, 230, 280, 340, 220, 260, 360];
-  const typingPause = 2000;
-  const glitchDuration = 700;
-  const flyPause = 800;
-  const flyDuration = 1800;
-  const flyStagger = 300;
-  const flyDistance = 70;
+  const keystrokeDelays = [260, 220, 250, 210, 240, 280, 520, 220, 250, 230, 240, 210, 250, 260];
+  const typingPause = 1700;
+  const takeoverDuration = 2200;
+  const glitchStep = 90;
+  const aftershocks = [
+    { start: 450, duration: 140, strength: 0.5 },
+    { start: 1250, duration: 90, strength: 0.25 },
+  ];
   const holdDuration = 3500;
   const fadeOutDuration = 800;
   const colorJitter = 0.012;
-  const sliceCount = 4;
   const sliceJitter = 0.04;
   const scanlineGap = 3;
 
@@ -28,13 +28,6 @@ export const drawGlitch: Sketch = (p, container, now) => {
 
   const letterPieces = lettering.paths.map((path) => new Path2D(path));
   const iconPieces = LOGO_ICON.paths.map((path) => new Path2D(path));
-  const flyDirections = [
-    { x: 0, y: -1 },
-    { x: -0.42, y: 0.91 },
-    { x: 0.91, y: 0.41 },
-    { x: -0.92, y: 0.39 },
-    { x: 0.38, y: 0.93 },
-  ];
 
   const keystrokeTimes: number[] = [];
   let elapsed = startPause;
@@ -43,10 +36,16 @@ export const drawGlitch: Sketch = (p, container, now) => {
     keystrokeTimes.push(elapsed);
   }
   const typingEnd = elapsed;
-  const glitchStart = typingEnd + typingPause;
-  const flyStart = glitchStart + glitchDuration + flyPause;
-  const flyEnd = flyStart + (iconPieces.length - 1) * flyStagger + flyDuration;
-  const loopDuration = flyEnd + holdDuration + fadeOutDuration;
+  const takeoverStart = typingEnd + typingPause;
+  const takeoverEnd = takeoverStart + takeoverDuration;
+  const loopDuration = takeoverEnd + holdDuration + fadeOutDuration;
+
+  let rows: { top: number; height: number; threshold: number }[] = [];
+
+  const smooth = (value: number) => {
+    const clamped = p.constrain(value, 0, 1);
+    return clamped * clamped * (3 - 2 * clamped);
+  };
 
   const drawLettering = (typedCount: number, showCursor: boolean, color = COLORS[0], shiftX = 0, shiftY = 0) => {
     const context = p.drawingContext as CanvasRenderingContext2D;
@@ -71,50 +70,60 @@ export const drawGlitch: Sketch = (p, container, now) => {
     context.restore();
   };
 
-  const drawGlitchedLettering = () => {
-    const allLetters = letterPieces.length;
-    const jitter = () => p.random(-colorJitter, colorJitter) * p.width;
-    const context = p.drawingContext as CanvasRenderingContext2D;
-
-    p.blendMode(p.ADD);
-    drawLettering(allLetters, false, COLORS[4], jitter(), 0);
-    drawLettering(allLetters, false, COLORS[1], jitter(), jitter() * 0.3);
-    context.globalAlpha = 0.6;
-    drawLettering(allLetters, false, COLORS[7], jitter(), 0);
-    context.globalAlpha = 1;
-    p.blendMode(p.BLEND);
-
-    for (let slice = 0; slice < sliceCount; slice += 1) {
-      const sliceY = p.random(p.height);
-      const sliceHeight = p.random(p.height * 0.06) + 2;
-      const shift = p.random(-sliceJitter, sliceJitter) * p.width;
-      p.copy(0, sliceY, p.width, sliceHeight, shift, sliceY, p.width, sliceHeight);
-    }
-  };
-
-  const drawFlyingIcon = (time: number, opacity: number) => {
+  const drawIcon = (color = COLORS[0], shiftX = 0, shiftY = 0) => {
     const context = p.drawingContext as CanvasRenderingContext2D;
     const { scale, x, y } = fitLogo(LOGO_ICON, p);
 
-    iconPieces.forEach((piece, index) => {
-      const progress = p.constrain((time - flyStart - index * flyStagger) / flyDuration, 0, 1);
-      const eased = 1 - (1 - progress) ** 3;
-      const direction = flyDirections[index];
-      const distance = (1 - eased) * flyDistance;
+    context.save();
+    context.translate(x + shiftX, y + shiftY);
+    context.scale(scale, scale);
+    context.fillStyle = color;
+    for (const piece of iconPieces) {
+      context.fill(piece);
+    }
+    context.restore();
+  };
+
+  const drawAllLetters = (color: string, shiftX: number, shiftY: number) => {
+    drawLettering(letterPieces.length, false, color, shiftX, shiftY);
+  };
+
+  const drawSignal = (time: number, logoShare: number, intensity: number) => {
+    const context = p.drawingContext as CanvasRenderingContext2D;
+
+    p.randomSeed(Math.floor(time / glitchStep));
+    for (const row of rows) {
+      const drawShape = row.threshold < logoShare ? drawIcon : drawAllLetters;
+      const shift = p.random(-1, 1) * sliceJitter * p.width * intensity;
+      const jitter = () => p.random(-1, 1) * colorJitter * p.width * intensity;
 
       context.save();
-      context.translate(x, y);
-      context.scale(scale, scale);
-      context.translate(direction.x * distance, direction.y * distance);
-      context.globalAlpha = progress * opacity;
-      context.fillStyle = COLORS[0];
-      context.fill(piece);
+      context.beginPath();
+      context.rect(0, row.top, p.width, row.height);
+      context.clip();
+      drawShape(COLORS[0], shift, 0);
+      if (intensity > 0) {
+        p.blendMode(p.ADD);
+        context.globalAlpha = intensity * 0.8;
+        drawShape(COLORS[4], shift + jitter(), 0);
+        drawShape(COLORS[1], shift + jitter(), jitter() * 0.3);
+        context.globalAlpha = intensity * 0.5;
+        drawShape(COLORS[7], shift + jitter(), 0);
+        p.blendMode(p.BLEND);
+      }
       context.restore();
-    });
+    }
   };
 
   p.setup = () => {
     p.createCanvas(container.clientWidth, container.clientHeight);
+
+    rows = [];
+    for (let top = 0; top < p.height; ) {
+      const height = p.random(p.height * 0.025, p.height * 0.09);
+      rows.push({ top, height, threshold: p.random() });
+      top += height;
+    }
   };
 
   p.draw = () => {
@@ -125,19 +134,28 @@ export const drawGlitch: Sketch = (p, container, now) => {
     const blinkStart = time < startPause ? 0 : typingEnd;
     const isCursorOn = isTyping || Math.floor((time - blinkStart) / cursorBlink) % 2 === 0;
 
-    if (time < glitchStart) {
+    if (time < takeoverStart) {
       const typedCount = keystrokeTimes.filter((keystrokeTime) => time >= keystrokeTime).length;
       drawLettering(typedCount, isCursorOn);
-    } else if (time < glitchStart + glitchDuration) {
+    } else if (time < takeoverEnd) {
+      const progress = (time - takeoverStart) / takeoverDuration;
       const isFlickerOn = Math.sin(now() * 0.047) > -0.4;
-      if (isFlickerOn) {
-        drawGlitchedLettering();
-      } else {
-        drawLettering(letterPieces.length, false);
-      }
+      const logoShare = smooth(progress / 0.85);
+      const intensity = smooth(progress / 0.1) * (1 - smooth((progress - 0.6) / 0.4)) * (isFlickerOn ? 1 : 0);
+      drawSignal(time, logoShare, intensity);
     } else {
-      const fadeOut = 1 - p.constrain((time - flyEnd - holdDuration) / fadeOutDuration, 0, 1);
-      drawFlyingIcon(time, fadeOut);
+      const sinceTakeover = time - takeoverEnd;
+      const aftershock = aftershocks.find(
+        (shock) => sinceTakeover >= shock.start && sinceTakeover < shock.start + shock.duration,
+      );
+      if (aftershock) {
+        drawSignal(time, 1, aftershock.strength);
+      } else {
+        const context = p.drawingContext as CanvasRenderingContext2D;
+        context.globalAlpha = 1 - p.constrain((sinceTakeover - holdDuration) / fadeOutDuration, 0, 1);
+        drawIcon();
+        context.globalAlpha = 1;
+      }
     }
 
     p.noStroke();
@@ -147,5 +165,5 @@ export const drawGlitch: Sketch = (p, container, now) => {
     }
   };
 
-  return { loopDuration, stillTime: flyEnd };
+  return { loopDuration, stillTime: takeoverEnd };
 };
