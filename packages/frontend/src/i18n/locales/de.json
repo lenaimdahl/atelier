@@ -149,6 +149,11 @@
           "title": "STÖRSIGNAL",
           "imageLabel": "Das 40C3-Logo in Grün, das kurz in verschobene Streifen und Farben zerfällt.",
           "description": "Meistens ruhig, dann bricht kurz das Signal weg. Farben verrutschen, Streifen springen, und das Logo fängt sich wieder."
+        },
+        "binary": {
+          "title": "BINÄR",
+          "imageLabel": "Das 40C3-Logo aus grünen Nullen und Einsen, über das diagonal ein helles Band läuft.",
+          "description": "Das Logo aus Nullen und Einsen. Jede Ziffer kippt immer wieder, und eine helle Welle läuft durch den Code."
         }
       }
     }

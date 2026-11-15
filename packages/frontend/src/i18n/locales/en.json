@@ -149,6 +149,11 @@
           "title": "SIGNAL NOISE",
           "imageLabel": "The 40C3 logo in green, briefly breaking up into shifted stripes and colors.",
           "description": "Mostly calm, then the signal drops for a second. Colors slip, stripes jump, and the logo pulls itself together again."
+        },
+        "binary": {
+          "title": "BINARY",
+          "imageLabel": "The 40C3 logo made of green zeros and ones, with a bright band moving diagonally across it.",
+          "description": "The logo written in zeros and ones. Every digit keeps flipping, and a bright wave runs through the code."
         }
       }
     }
