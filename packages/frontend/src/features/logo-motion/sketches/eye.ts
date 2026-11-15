@@ -1,5 +1,6 @@
 import { COLORS } from "src/features/40c3/palette";
-import { fitLogo, LOGO_TEXT, type Sketch } from "src/features/logo-motion/logo";
+import { fitLogo, LOGO_TEXT } from "src/features/logo-motion/logo";
+import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
 export const drawEye: Sketch = (p, container, now) => {
   const lookDuration = 400;

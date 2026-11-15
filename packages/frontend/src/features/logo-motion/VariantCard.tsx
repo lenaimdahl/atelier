@@ -1,7 +1,7 @@
 import "src/features/logo-motion/VariantCard.css";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useP5Sketch, type Sketch } from "src/features/logo-motion/logo";
+import { useP5Sketch, type Sketch } from "src/features/logo-motion/useP5Sketch";
 import { drawAssembly } from "src/features/logo-motion/sketches/assembly";
 import { drawBinary } from "src/features/logo-motion/sketches/binary";
 import { drawEye } from "src/features/logo-motion/sketches/eye";
