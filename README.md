@@ -69,7 +69,7 @@ gofmt -d .
 
 ## Database and Docker
 
-PostgreSQL, the Go backend and the frontend (served by nginx) all run together with Docker Compose.
+PostgreSQL and the Go backend run together with Docker Compose. The frontend runs separately with `pnpm dev` (see above).
 
 Start everything from the repo root:
 
