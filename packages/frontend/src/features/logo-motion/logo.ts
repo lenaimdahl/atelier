@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import p5 from "p5";
 import iconSvg from "src/assets/40c3-creator/Logos/Logo.svg?raw";
 import textSvg from "src/assets/40c3-creator/Logos/LogoText.svg?raw";
@@ -33,10 +33,32 @@ export function fitLogo(logo: Size, box: Size) {
 
 export function useP5Sketch(ref: RefObject<HTMLElement | null>, sketch: Sketch, description: string) {
   const saveGifRef = useRef<((filename: string) => Promise<void>) | null>(null);
+  const [size, setSize] = useState({ width: 0, height: 0 });
 
   useEffect(() => {
     const container = ref.current;
     if (!container) {
+      return;
+    }
+    const pending = { timeout: 0 };
+    const observer = new ResizeObserver(([entry]) => {
+      window.clearTimeout(pending.timeout);
+      pending.timeout = window.setTimeout(() => {
+        const width = Math.round(entry.contentRect.width);
+        const height = Math.round(entry.contentRect.height);
+        setSize((current) => (current.width === width && current.height === height ? current : { width, height }));
+      }, 150);
+    });
+    observer.observe(container);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(pending.timeout);
+    };
+  }, [ref]);
+
+  useEffect(() => {
+    const container = ref.current;
+    if (!container || size.width === 0) {
       return;
     }
     const cleanup = new AbortController();
@@ -101,7 +123,7 @@ export function useP5Sketch(ref: RefObject<HTMLElement | null>, sketch: Sketch, 
       cleanup.abort();
       void instance.remove();
     };
-  }, [ref, sketch, description]);
+  }, [ref, sketch, description, size]);
 
   return useCallback(async (filename: string) => {
     await saveGifRef.current?.(filename);

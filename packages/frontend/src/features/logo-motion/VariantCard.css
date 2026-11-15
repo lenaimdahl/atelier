@@ -1,10 +1,12 @@
 .logo-motion-card {
   display: grid;
   grid-template-rows: auto 1fr;
+  min-width: 0;
   border: 1px solid var(--frame-line);
 }
 
 .logo-motion-stage {
+  overflow: hidden;
   aspect-ratio: 5 / 4;
   border-bottom: 1px solid var(--frame-line);
 }
@@ -47,4 +49,8 @@
 .logo-motion-download:disabled {
   color: var(--frame-muted);
   cursor: progress;
+}
+
+.logo-motion-stage canvas {
+  display: block;
 }
