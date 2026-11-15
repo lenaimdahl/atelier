@@ -10,7 +10,8 @@ RUN CGO_ENABLED=0 go build -o /atelier-backend .
 
 FROM alpine:3.22
 
-RUN adduser -D -H -u 10001 appuser
+# hadolint ignore=DL3017
+RUN apk upgrade --no-cache && adduser -D -H -u 10001 appuser
 COPY --from=build /atelier-backend /atelier-backend
 USER 10001
 ENV TRUST_PROXY=true
