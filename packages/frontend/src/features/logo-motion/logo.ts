@@ -24,3 +24,6 @@ export function fitLogo(logo: Size, box: Size) {
     y: (box.height - logo.height * scale) / 2,
   };
 }
+
+export const LETTER_COUNT = 14;
+export const CIRCLE_PATH_INDEX = 14;

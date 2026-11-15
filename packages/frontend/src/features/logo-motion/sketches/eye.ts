@@ -1,5 +1,5 @@
 import { COLORS } from "src/features/40c3/palette";
-import { fitLogo, LOGO_TEXT } from "src/features/logo-motion/logo";
+import { CIRCLE_PATH_INDEX, fitLogo, LETTER_COUNT, LOGO_TEXT } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
 export const drawEye: Sketch = (p, container, now) => {
@@ -48,13 +48,12 @@ export const drawEye: Sketch = (p, container, now) => {
   ];
   const stepDuration = lookDuration + holdDuration;
   const loopDuration = gazeTargets.length * stepDuration;
-  const emblemIndex = 14;
   const pieces = LOGO_TEXT.paths.map(
-    (path, index) => new Path2D(index === emblemIndex ? `${path.split("ZM")[0]}Z` : path),
+    (path, index) => new Path2D(index === CIRCLE_PATH_INDEX ? `${path.split("ZM")[0]}Z` : path),
   );
   const outsideLastLetter = new Path2D();
   outsideLastLetter.rect(0, 0, area.width, area.height);
-  outsideLastLetter.addPath(pieces[13]);
+  outsideLastLetter.addPath(pieces[LETTER_COUNT - 1]);
   const figureDirection = Math.atan2(figure.ground - 6 - circle.y, figure.x - circle.x);
 
   const smooth = (value: number) => {

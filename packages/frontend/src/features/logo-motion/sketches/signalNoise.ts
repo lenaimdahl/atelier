@@ -1,5 +1,5 @@
 import { COLORS } from "src/features/40c3/palette";
-import { fitLogo, LOGO_ICON, LOGO_TEXT } from "src/features/logo-motion/logo";
+import { fitLogo, LETTER_COUNT, LOGO_ICON, LOGO_TEXT } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
 export const drawSignalNoise: Sketch = (p, container, now) => {
@@ -20,7 +20,7 @@ export const drawSignalNoise: Sketch = (p, container, now) => {
   const sliceJitter = 0.04;
   const scanlineGap = 3;
 
-  const lettering = { left: 64.5, top: 26.9, width: 73.5, height: 29.6, paths: LOGO_TEXT.paths.slice(0, 14) };
+  const lettering = { left: 64.5, top: 26.9, width: 73.5, height: 29.6, paths: LOGO_TEXT.paths.slice(0, LETTER_COUNT) };
   const letterHeight = 10.8;
   const columnWidth = 9.5;
   const lineHeight = 18.4;
