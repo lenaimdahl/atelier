@@ -1,28 +1,14 @@
 import "src/features/logo-motion/VariantCard.css";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useP5Sketch, type Sketch } from "src/features/logo-motion/useP5Sketch";
-import { drawAssembly } from "src/features/logo-motion/sketches/assembly";
-import { drawBinary } from "src/features/logo-motion/sketches/binary";
-import { drawEye } from "src/features/logo-motion/sketches/eye";
-import { drawLedWall } from "src/features/logo-motion/sketches/ledWall";
-import { drawSignalNoise } from "src/features/logo-motion/sketches/signalNoise";
-import { drawTileFlip } from "src/features/logo-motion/sketches/tileFlip";
+import { useP5Sketch } from "src/features/logo-motion/useP5Sketch";
+import { SKETCHES, type Variant } from "src/features/logo-motion/variants";
 
 export interface VariantCardProps {
-  variant: "signalNoise" | "binary" | "eye" | "tileFlip" | "assembly" | "ledWall";
+  variant: Variant;
 }
 
-const SKETCHES: Record<VariantCardProps["variant"], Sketch> = {
-  signalNoise: drawSignalNoise,
-  binary: drawBinary,
-  eye: drawEye,
-  tileFlip: drawTileFlip,
-  assembly: drawAssembly,
-  ledWall: drawLedWall,
-};
-
-const GIF_NAMES: Record<VariantCardProps["variant"], string> = {
+const GIF_NAMES: Record<Variant, string> = {
   signalNoise: "40c3-signal-noise",
   binary: "40c3-binary",
   eye: "40c3-eye",

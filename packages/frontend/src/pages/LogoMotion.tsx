@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { VariantCard } from "src/features/logo-motion/VariantCard";
+import { VARIANTS } from "src/features/logo-motion/variants";
 import "src/pages/logo-motion.css";
-
-const VARIANTS = ["signalNoise", "binary", "eye", "tileFlip", "assembly", "ledWall"] as const;
 
 const LogoMotion = () => {
   const { t } = useTranslation();
