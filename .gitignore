@@ -39,3 +39,4 @@ packages/backend/*.out
 *.njsproj
 *.sln
 *.sw?
+!.env.production
