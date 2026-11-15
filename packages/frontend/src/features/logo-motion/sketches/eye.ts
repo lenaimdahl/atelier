@@ -19,6 +19,9 @@ export const drawEye: Sketch = (p, container, now) => {
   const figure = { x: 141.5, ground: 56.5 };
   const duckShift = { x: -6, y: 1.8 };
   const reactionDelay = 550;
+  const comeOutDelay = 350;
+  const duckDuration = 450;
+  const lightFade = 250;
   const shadowLength = 12;
   const light = "255, 214, 110";
   const eyeWhite = "#fff1d6";
@@ -128,6 +131,18 @@ export const drawEye: Sketch = (p, container, now) => {
     return smooth((beamSpread * 1.6 - aimDistance) / beamSpread) * strength;
   };
 
+  const caughtSteps = gazeTargets.flatMap((target, index) => (beamProximity(target) > 0.5 ? [index] : []));
+
+  const caughtAt = (time: number, delayIn: number, delayOut: number, duration: number) =>
+    Math.max(
+      0,
+      ...caughtSteps.map((step) => {
+        const beamArrives = step * stepDuration + lookDuration / 2;
+        const beamLeaves = beamArrives + stepDuration;
+        return smooth((time - beamArrives - delayIn) / duration) * (1 - smooth((time - beamLeaves - delayOut) / duration));
+      }),
+    );
+
   const fillCircle = (context: CanvasRenderingContext2D, centerX: number, centerY: number, radius: number) => {
     context.beginPath();
     context.arc(centerX, centerY, radius, 0, Math.PI * 2);
@@ -150,8 +165,8 @@ export const drawEye: Sketch = (p, container, now) => {
     const irisY = gaze.y * maxGaze.y;
     const visibility = Math.min(1, Math.hypot(gaze.x, gaze.y) * 1.4) * (1 - closed);
     const direction = Math.atan2(gaze.y, gaze.x);
-    const lit = beamProximity(gaze) * (1 - closed);
-    const duck = beamProximity(gazeAt((time - reactionDelay + loopDuration) % loopDuration));
+    const lit = caughtAt(time, 0, 0, lightFade) * (1 - closed);
+    const duck = caughtAt(time, reactionDelay, comeOutDelay, duckDuration);
 
     context.save();
     context.translate(x, y);

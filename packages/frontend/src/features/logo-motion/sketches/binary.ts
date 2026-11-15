@@ -2,7 +2,7 @@ import { COLORS } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, type Sketch } from "src/features/logo-motion/logo";
 
 export const drawBinary: Sketch = (p, container, now) => {
-  const spacing = 10;
+  const spacing = { x: 6, y: 10 };
   const fontSize = 10;
   const bandWidth = 60;
   const loopDuration = 4000;
@@ -34,11 +34,11 @@ export const drawBinary: Sketch = (p, container, now) => {
     const isInsideLogo = (pointX: number, pointY: number) =>
       pieces.some((piece) => context.isPointInPath(piece, pointX * density, pointY * density));
 
-    const gridPositions = (size: number) =>
-      Array.from({ length: Math.floor(size / spacing) }, (_, index) => spacing / 2 + index * spacing);
+    const gridPositions = (size: number, step: number) =>
+      Array.from({ length: Math.floor(size / step) }, (_, index) => step / 2 + index * step);
 
-    const gridPoints = gridPositions(p.width).flatMap((gridX) =>
-      gridPositions(p.height).map((gridY) => ({ x: gridX, y: gridY })),
+    const gridPoints = gridPositions(p.width, spacing.x).flatMap((gridX) =>
+      gridPositions(p.height, spacing.y).map((gridY) => ({ x: gridX, y: gridY })),
     );
 
     for (const point of gridPoints) {
