@@ -163,5 +163,5 @@ export const drawSignalNoise: Sketch = (p, now) => {
     }
   };
 
-  return { loopDuration, stillTime: takeoverEnd };
+  return { stillTime: takeoverEnd };
 };

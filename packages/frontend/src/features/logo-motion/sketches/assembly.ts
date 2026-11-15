@@ -42,5 +42,5 @@ export const drawAssembly: Sketch = (p, now) => {
     });
   };
 
-  return { loopDuration, stillTime: buildDuration };
+  return { stillTime: buildDuration };
 };

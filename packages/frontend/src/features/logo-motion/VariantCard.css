@@ -32,23 +32,19 @@
 }
 
 .logo-motion-download {
+  display: inline-block;
   margin-top: 14px;
   padding: 6px 10px;
   border: 1px solid var(--frame-line);
   background: transparent;
   color: var(--frame-text);
   font: 0.62rem Hack, monospace;
+  text-decoration: none;
   text-transform: uppercase;
-  cursor: pointer;
 }
 
-.logo-motion-download:hover:not(:disabled) {
+.logo-motion-download:hover {
   border-color: var(--frame-accent);
-}
-
-.logo-motion-download:disabled {
-  color: var(--frame-muted);
-  cursor: progress;
 }
 
 .logo-motion-stage canvas {

@@ -259,5 +259,5 @@ export const drawEye: Sketch = (p, now) => {
     drawHidingFigure(context, fit, { duck, lit });
   };
 
-  return { loopDuration, stillTime: lookDuration };
+  return { stillTime: lookDuration };
 };

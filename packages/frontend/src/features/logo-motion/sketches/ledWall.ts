@@ -30,5 +30,5 @@ export const drawLedWall: Sketch = (p, now) => {
     }
   };
 
-  return { loopDuration, stillTime: 0 };
+  return { stillTime: 0 };
 };
