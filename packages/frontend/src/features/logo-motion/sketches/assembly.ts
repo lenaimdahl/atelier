@@ -1,4 +1,4 @@
-import { COLORS } from "src/features/40c3/palette";
+import { COLORS, GREEN } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
@@ -8,7 +8,7 @@ export const drawAssembly: Sketch = (p, now) => {
   const holdDuration = 1800;
   const fadeDuration = 500;
   const flyDistance = 40;
-  const pieceColors = [COLORS[0], COLORS[5], COLORS[6], COLORS[7], COLORS[1]];
+  const pieceColors = [GREEN, COLORS[5], COLORS[6], COLORS[7], COLORS[1]];
   const pieces = LOGO_ICON.paths.map((path) => new Path2D(path));
   const buildDuration = (pieces.length - 1) * pieceDelay + pieceDuration;
   const loopDuration = buildDuration + holdDuration + fadeDuration;

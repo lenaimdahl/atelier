@@ -1,4 +1,4 @@
-import { COLORS } from "src/features/40c3/palette";
+import { BACKGROUND, GREEN, withAlpha } from "src/features/40c3/palette";
 import { CIRCLE_PATH_INDEX, fitLogo, LETTER_COUNT, LOGO_TEXT, smooth } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
@@ -27,7 +27,7 @@ export const drawEye: Sketch = (p, now) => {
   const light = "255, 214, 110";
   const figureColor = [78, 125, 51];
   const eyeWhite = "#fff1d6";
-  const irisColor = COLORS[0];
+  const irisColor = GREEN;
   const headTilt = 0.25;
   const neck = { x: 0.25, y: -10.15 };
   const figureOutline = [
@@ -163,7 +163,7 @@ export const drawEye: Sketch = (p, now) => {
     context.save();
     context.translate(x, y);
     context.scale(scale, scale);
-    context.fillStyle = COLORS[0];
+    context.fillStyle = GREEN;
     for (const piece of pieces) {
       context.fill(piece);
     }
@@ -216,7 +216,7 @@ export const drawEye: Sketch = (p, now) => {
     context.clip(eyeShape);
     context.fillStyle = irisColor;
     fillCircle(context, irisX, irisY, irisRadius);
-    context.fillStyle = "#001300";
+    context.fillStyle = BACKGROUND;
     fillCircle(context, irisX, irisY, pupilRadius);
     context.fillStyle = "#ffffff";
     fillCircle(context, irisX - 1.1, irisY - 1.1, highlightRadius);
@@ -229,7 +229,7 @@ export const drawEye: Sketch = (p, now) => {
     context.clip(outsideLastLetter, "evenodd");
     context.translate(figure.x + duckShift.x * duck, figure.ground + duckShift.y * duck);
     drawGroundShadow(context, lit);
-    drawFigure(context, "rgba(117, 180, 75, 0.4)", 0.25);
+    drawFigure(context, withAlpha(GREEN, 0.4), 0.25);
     const [red, green, blue] = figureColor.map((value) => Math.round(value * (1 - lit)));
     drawFigure(context, `rgb(${red}, ${green}, ${blue})`, 0);
     context.restore();

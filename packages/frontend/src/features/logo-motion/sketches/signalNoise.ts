@@ -1,4 +1,4 @@
-import { COLORS } from "src/features/40c3/palette";
+import { BACKGROUND, COLORS, GREEN, withAlpha } from "src/features/40c3/palette";
 import { fitLogo, LETTER_COUNT, LOGO_ICON, LOGO_TEXT, smooth } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
@@ -43,7 +43,7 @@ export const drawSignalNoise: Sketch = (p, now) => {
 
   let rows: { top: number; height: number; threshold: number }[] = [];
 
-  const drawLettering = (typedCount: number, showCursor: boolean, color = COLORS[0], shiftX = 0, shiftY = 0) => {
+  const drawLettering = (typedCount: number, showCursor: boolean, color = GREEN, shiftX = 0, shiftY = 0) => {
     const context = p.drawingContext as CanvasRenderingContext2D;
     const { scale, x, y } = fitLogo(lettering, p);
 
@@ -66,7 +66,7 @@ export const drawSignalNoise: Sketch = (p, now) => {
     context.restore();
   };
 
-  const drawIcon = (color = COLORS[0], shiftX = 0, shiftY = 0) => {
+  const drawIcon = (color = GREEN, shiftX = 0, shiftY = 0) => {
     const context = p.drawingContext as CanvasRenderingContext2D;
     const { scale, x, y } = fitLogo(LOGO_ICON, p);
 
@@ -97,7 +97,7 @@ export const drawSignalNoise: Sketch = (p, now) => {
       context.beginPath();
       context.rect(0, row.top, p.width, row.height);
       context.clip();
-      drawShape(COLORS[0], shift, 0);
+      drawShape(GREEN, shift, 0);
       if (intensity > 0) {
         p.blendMode(p.ADD);
         context.globalAlpha = intensity * 0.8;
@@ -153,7 +153,7 @@ export const drawSignalNoise: Sketch = (p, now) => {
     }
 
     p.noStroke();
-    p.fill(0, 19, 0, 115);
+    p.fill(withAlpha(BACKGROUND, 0.45));
     for (let lineY = 0; lineY < p.height; lineY += scanlineGap) {
       p.rect(0, lineY, p.width, 1);
     }

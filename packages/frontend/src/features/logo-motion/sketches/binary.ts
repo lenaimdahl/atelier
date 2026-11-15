@@ -1,4 +1,4 @@
-import { COLORS } from "src/features/40c3/palette";
+import { GREEN } from "src/features/40c3/palette";
 import { logoGridPoints } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
@@ -9,7 +9,7 @@ export const drawBinary: Sketch = (p, now) => {
   const loopDuration = 4000;
   const flipIntervals = [500, 1000, 2000];
   const brightLevels = 8;
-  const green = [1, 3, 5].map((index) => parseInt(COLORS[0].slice(index, index + 2), 16));
+  const green = [1, 3, 5].map((index) => parseInt(GREEN.slice(index, index + 2), 16));
   const brightGreen = [220, 255, 190];
   let digits: { x: number; y: number; start: number; phase: number; flipInterval: number }[] = [];
 

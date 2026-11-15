@@ -8,3 +8,11 @@ export const COLORS = [
   "#f88a30",
   "#ffbc40",
 ];
+
+export const GREEN = COLORS[0];
+export const BACKGROUND = "#001300";
+
+export function withAlpha(hex: string, alpha: number) {
+  const [red, green, blue] = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
+  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+}

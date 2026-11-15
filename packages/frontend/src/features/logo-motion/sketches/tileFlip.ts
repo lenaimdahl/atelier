@@ -1,5 +1,5 @@
 import type p5 from "p5";
-import { COLORS } from "src/features/40c3/palette";
+import { BACKGROUND, GREEN, withAlpha } from "src/features/40c3/palette";
 import { fitLogo, LOGO_ICON, LOGO_TEXT } from "src/features/logo-motion/logo";
 import type { Sketch } from "src/features/logo-motion/useP5Sketch";
 
@@ -21,7 +21,7 @@ export const drawTileFlip: Sketch = (p, now) => {
     buffer.translate(x, y);
     buffer.scale(scale);
     const context = buffer.drawingContext as CanvasRenderingContext2D;
-    context.fillStyle = COLORS[0];
+    context.fillStyle = GREEN;
     for (const path of logo.paths) {
       context.fill(new Path2D(path));
     }
@@ -56,10 +56,10 @@ export const drawTileFlip: Sketch = (p, now) => {
         const width = innerWidth * squash;
         const left = tileX + (innerWidth - width) / 2;
 
-        p.fill(117, 180, 75, 22);
+        p.fill(withAlpha(GREEN, 0.09));
         p.rect(left, tileY, width, innerHeight);
         p.image(face, left, tileY, width, innerHeight, tileX, tileY, innerWidth, innerHeight);
-        p.fill(0, 19, 0, (1 - squash) * 140);
+        p.fill(withAlpha(BACKGROUND, (1 - squash) * 0.55));
         p.rect(left, tileY, width, innerHeight);
       }
     }
