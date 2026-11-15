@@ -154,6 +154,11 @@
           "title": "BINÄR",
           "imageLabel": "Das 40C3-Logo aus grünen Nullen und Einsen, über das diagonal ein helles Band läuft.",
           "description": "Das Logo aus Nullen und Einsen. Jede Ziffer kippt immer wieder, und eine helle Welle läuft durch den Code."
+        },
+        "tiles": {
+          "title": "KACHELN",
+          "imageLabel": "Ein Raster aus Kacheln, die in einer diagonalen Welle umklappen und zwischen dem 40C3-Logo und dem MODEL_-CITIZENS-Logo wechseln.",
+          "description": "Das Logo auf einer Wand aus Kacheln. Eine Welle dreht jede Kachel um, aus dem 40C3-Logo wird MODEL_ CITIZENS, und dann dreht sie zurück."
         }
       }
     }

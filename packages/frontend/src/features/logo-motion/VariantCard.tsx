@@ -6,9 +6,10 @@ import { drawAssembly } from "src/features/logo-motion/sketches/assembly";
 import { drawBinary } from "src/features/logo-motion/sketches/binary";
 import { drawGlitch } from "src/features/logo-motion/sketches/glitch";
 import { drawLed } from "src/features/logo-motion/sketches/ledWall";
+import { drawTiles } from "src/features/logo-motion/sketches/tiles";
 
 export interface VariantCardProps {
-    variant: "ledWall" | "assembly" | "glitch" | "binary";
+    variant: "ledWall" | "assembly" | "glitch" | "binary" | "tiles";
 }
 
 const SKETCHES: Record<VariantCardProps["variant"], Sketch> = {
@@ -16,6 +17,7 @@ const SKETCHES: Record<VariantCardProps["variant"], Sketch> = {
   assembly: drawAssembly,
   glitch: drawGlitch,
   binary: drawBinary,
+  tiles: drawTiles,
 };
 
 const GIF_NAMES: Record<VariantCardProps["variant"], string> = {
@@ -23,6 +25,7 @@ const GIF_NAMES: Record<VariantCardProps["variant"], string> = {
   assembly: "40c3-assembly",
   glitch: "40c3-signal-noise",
   binary: "40c3-binary",
+  tiles: "40c3-tile-flip",
 };
 
 export const VariantCard = ({ variant }: VariantCardProps) => {
