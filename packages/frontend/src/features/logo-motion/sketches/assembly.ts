@@ -1,0 +1,46 @@
+import { COLORS, GREEN } from "src/features/40c3/palette";
+import { fitLogo, LOGO_ICON } from "src/features/logo-motion/logo";
+import type { Sketch } from "src/features/logo-motion/useP5Sketch";
+
+export const drawAssembly: Sketch = (p, now) => {
+  const pieceDuration = 700;
+  const pieceDelay = 400;
+  const holdDuration = 1800;
+  const fadeDuration = 500;
+  const flyDistance = 40;
+  const pieceColors = [GREEN, COLORS[5], COLORS[6], COLORS[7], COLORS[1]];
+  const pieces = LOGO_ICON.paths.map((path) => new Path2D(path));
+  const buildDuration = (pieces.length - 1) * pieceDelay + pieceDuration;
+  const loopDuration = buildDuration + holdDuration + fadeDuration;
+  p.draw = () => {
+    p.clear();
+    const { scale, x, y } = fitLogo(LOGO_ICON, p);
+    p.translate(x, y);
+    p.scale(scale);
+    const context = p.drawingContext as CanvasRenderingContext2D;
+
+    context.strokeStyle = "#333333";
+    context.lineWidth = 1 / scale;
+    for (const piece of pieces) {
+      context.stroke(piece);
+    }
+
+    const time = now() % loopDuration;
+    const fadeOut = 1 - p.constrain((time - buildDuration - holdDuration) / fadeDuration, 0, 1);
+
+    pieces.forEach((piece, index) => {
+      const progress = p.constrain((time - index * pieceDelay) / pieceDuration, 0, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      const offset = (1 - eased) * -flyDistance;
+
+      context.save();
+      context.translate(offset, offset);
+      context.globalAlpha = progress * fadeOut;
+      context.fillStyle = pieceColors[index % pieceColors.length];
+      context.fill(piece);
+      context.restore();
+    });
+  };
+
+  return { stillTime: buildDuration };
+};

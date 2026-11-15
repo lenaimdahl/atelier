@@ -127,12 +127,51 @@
       "previousOption": "Previous {{option}} option",
       "nextOption": "Next {{option}} option",
       "optionNumber": "OPTION {{number}}"
+    },
+    "logoMotion": {
+      "eyebrow": "ATELIER / 40C3 LOGO MOTION",
+      "title": "LOGO IN MOTION_",
+      "description": "I'm playing around with the 40C3 logo and trying to make it move with code. Some of it works, some of it is not quite there yet.",
+      "downloadGif": "Download GIF",
+      "variants": {
+        "signalNoise": {
+          "title": "SIGNAL NOISE",
+          "imageLabel": "The 40C3 logo in green, briefly breaking up into shifted stripes and colors.",
+          "description": "Mostly calm, then the signal drops for a second. Colors slip, stripes jump, and the logo pulls itself together again."
+        },
+        "binary": {
+          "title": "BINARY",
+          "imageLabel": "The 40C3 logo made of green zeros and ones, with a bright band moving diagonally across it.",
+          "description": "The logo written in zeros and ones. Every digit keeps flipping, and a bright wave runs through the code."
+        },
+        "eye": {
+          "title": "THE EYE",
+          "imageLabel": "The MODEL_ CITIZENS logo with an eye in its emblem that casts a searching beam of light, while a black shadow figure hides beside the last letter.",
+          "description": "The circle in the emblem opens up as an eye. It looks around and sweeps its light across the card, and someone next to the last letter ducks out of sight."
+        },
+        "tileFlip": {
+          "title": "TILE FLIP",
+          "imageLabel": "A grid of tiles flipping over in a diagonal wave, switching between the 40C3 logo and the MODEL_ CITIZENS logo.",
+          "description": "The logo on a wall of tiles. A wave turns every tile over, the 40C3 logo becomes MODEL_ CITIZENS, and then it turns back."
+        },
+        "assembly": {
+          "title": "ASSEMBLY",
+          "imageLabel": "The 40C3 logo assembling itself piece by piece over its dark outline.",
+          "description": "Piece by piece, the logo slides into place. Like flat-pack furniture, minus the leftover screws."
+        },
+        "ledWall": {
+          "title": "LED WALL",
+          "imageLabel": "The 40C3 logo drawn as a grid of dots, with bands of color moving diagonally across it.",
+          "description": "Every dot is a tiny lamp. A wave of color rolls across the logo and just keeps going."
+        }
+      }
     }
   },
   "nav": {
     "label": "Main menu",
     "home": "Home",
     "books": "Bookshelf",
-    "citizenLab": "Citizen Lab"
+    "citizenLab": "Citizen Lab",
+    "logoMotion": "Logo Motion"
   }
 }

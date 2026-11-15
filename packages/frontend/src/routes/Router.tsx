@@ -5,7 +5,8 @@ import Books from "src/pages/Books";
 import Home from "src/pages/Home";
 import { PATHS } from "src/routes/paths";
 
-const CitizenLab = lazy(() => import("src/features/citizen-lab/CitizenLab"));
+const CitizenLab = lazy(() => import("src/pages/CitizenLab"));
+const LogoMotion = lazy(() => import("src/pages/LogoMotion"));
 
 export default function Router() {
   return (
@@ -19,6 +20,14 @@ export default function Router() {
             element={
               <Suspense fallback={null}>
                 <CitizenLab />
+              </Suspense>
+            }
+          />
+          <Route
+            path={PATHS.LOGOMOTION}
+            element={
+              <Suspense fallback={null}>
+                <LogoMotion />
               </Suspense>
             }
           />
