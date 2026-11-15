@@ -24,8 +24,9 @@ export const drawEye: Sketch = (p, container, now) => {
   const lightFade = 250;
   const shadowLength = 12;
   const light = "255, 214, 110";
+  const figureColor = [78, 125, 51];
   const eyeWhite = "#fff1d6";
-  const irisColor = COLORS[2];
+  const irisColor = COLORS[0];
   const headTilt = 0.25;
   const neck = { x: 0.25, y: -10.15 };
   const figureOutline = [
@@ -238,7 +239,8 @@ export const drawEye: Sketch = (p, container, now) => {
     context.translate(figure.x + duckShift.x * duck, figure.ground + duckShift.y * duck);
     drawGroundShadow(context, lit);
     drawFigure(context, "rgba(117, 180, 75, 0.4)", 0.25);
-    drawFigure(context, "#000000", 0);
+    const [red, green, blue] = figureColor.map((value) => Math.round(value * (1 - lit)));
+    drawFigure(context, `rgb(${red}, ${green}, ${blue})`, 0);
     context.restore();
   };
 
