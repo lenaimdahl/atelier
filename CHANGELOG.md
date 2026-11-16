@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/[secure]/atelier/compare/v1.1.0...v1.2.0) (2026-11-16)
+
+### Features
+
+* add logo motion project link ([#68](https://github.com/[secure]/atelier/issues/68)) ([08ee1f2](https://github.com/[secure]/atelier/commit/08ee1f281a85d6ddc6c944dcd46794d7079cd05e))
+
 ## [1.1.0](https://github.com/[secure]/atelier/compare/v1.0.1...v1.1.0) (2026-11-16)
 
 ### Features
