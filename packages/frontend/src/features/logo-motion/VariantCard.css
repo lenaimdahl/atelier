@@ -49,4 +49,5 @@
 
 .logo-motion-stage canvas {
   display: block;
+  touch-action: auto !important;
 }
