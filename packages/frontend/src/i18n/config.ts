@@ -1,8 +1,12 @@
 import * as i18next from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import enTranslations from "src/i18n/locales/en.json";
-import deTranslations from "src/i18n/locales/de.json";
+import enApp from "src/i18n/locales/en/app.en.json";
+import enCitizenLab from "src/i18n/locales/en/citizenLab.en.json";
+import enLogoMotion from "src/i18n/locales/en/logoMotion.en.json";
+import deApp from "src/i18n/locales/de/app.de.json";
+import deCitizenLab from "src/i18n/locales/de/citizenLab.de.json";
+import deLogoMotion from "src/i18n/locales/de/logoMotion.de.json";
 
 export const LANGUAGES = {
   EN: "en",
@@ -11,10 +15,10 @@ export const LANGUAGES = {
 
 const resources = {
   [LANGUAGES.DE]: {
-    translation: deTranslations,
+    translation: { ...deApp, pages: { ...deApp.pages, citizenLab: deCitizenLab, logoMotion: deLogoMotion } },
   },
   [LANGUAGES.EN]: {
-    translation: enTranslations,
+    translation: { ...enApp, pages: { ...enApp.pages, citizenLab: enCitizenLab, logoMotion: enLogoMotion } },
   },
 };
 
