@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/[secure]/atelier/compare/v1.0.1...v1.1.0) (2026-11-16)
+
+### Features
+
+* add ai hint ([e1a05c8](https://github.com/[secure]/atelier/commit/e1a05c867912d6f587c19dd1b22a926b76ad1f8f))
+
 ## [1.0.1](https://github.com/[secure]/atelier/compare/v1.0.0...v1.0.1) (2026-11-16)
 
 ### Bug Fixes
