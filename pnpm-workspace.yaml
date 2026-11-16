@@ -12,7 +12,7 @@ catalog:
   axios: 1.21.0
   i18next: 26.7.1
   json-schema-to-typescript: 16.0.0
-  oxlint: 1.91.0
+  oxlint: 1.93.0
   p5: 2.3.4
   prettier: 3.9.10
   react: 19.3.1
