@@ -1,0 +1,38 @@
+{
+  "eyebrow": "ATELIER / 40C3 LOGO MOTION",
+  "title": "LOGO IN MOTION_",
+  "description": "I'm playing around with the 40C3 logo and trying to make it move with code. Some of it works, some of it is not quite there yet.",
+  "downloadGif": "Download GIF",
+  "variants": {
+    "signalNoise": {
+      "title": "SIGNAL NOISE",
+      "imageLabel": "A green cursor types MODEL_ CITIZENS, then the picture breaks up into shifted stripes and colors and the 40C3 logo takes its place.",
+      "description": "The typing pauses are tuned by hand, with a longer break after MODEL_, as if someone is thinking. The glitch is just three colored copies of the logo pushed apart."
+    },
+    "binary": {
+      "title": "BINARY",
+      "imageLabel": "The 40C3 logo made of green zeros and ones that keep flipping, with a bright band moving diagonally across it.",
+      "description": "Each digit flips at one of three speeds, so the code never settles. The digits only appear where a grid point lands inside the logo shape."
+    },
+    "eye": {
+      "title": "THE EYE",
+      "imageLabel": "The MODEL_ CITIZENS logo with an eye in its emblem that casts a searching beam of light, while a black shadow figure hides beside the last letter.",
+      "description": "The figure only hides when the beam really hits it, and always about half a second too late. Watch long enough and the eye blinks."
+    },
+    "tileFlip": {
+      "title": "TILE FLIP",
+      "imageLabel": "A grid of tiles flipping over in a diagonal wave, switching between the 40C3 logo and the MODEL_ CITIZENS logo.",
+      "description": "There is no 3D here. Each tile just gets narrower and darker, and your brain fills in the turn."
+    },
+    "assembly": {
+      "title": "ASSEMBLY",
+      "imageLabel": "The 40C3 logo assembling itself piece by piece over its dark outline.",
+      "description": "The dark outline is the instruction sheet. Like flat-pack furniture, minus the leftover screws."
+    },
+    "ledWall": {
+      "title": "LED WALL",
+      "imageLabel": "The 40C3 logo drawn as a grid of dots, with bands of color moving diagonally across it.",
+      "description": "Same grid as BINARY, just with lamps instead of digits. The colors come straight from the 40C3 palette."
+    }
+  }
+}

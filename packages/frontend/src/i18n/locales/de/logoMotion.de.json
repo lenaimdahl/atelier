@@ -1,0 +1,38 @@
+{
+  "eyebrow": "ATELIER / 40C3 LOGO MOTION",
+  "title": "LOGO IN BEWEGUNG_",
+  "description": "Ich experimentiere mit dem 40C3-Logo und versuche, es mit Code in Bewegung zu bringen. Manches klappt schon, manches ist noch holprig.",
+  "downloadGif": "GIF herunterladen",
+  "variants": {
+    "signalNoise": {
+      "title": "STÖRSIGNAL",
+      "imageLabel": "Ein grüner Cursor tippt MODEL_ CITIZENS, dann zerfällt das Bild in verschobene Streifen und Farben, und das 40C3-Logo tritt an seine Stelle.",
+      "description": "Die Tipp-Pausen sind von Hand eingestellt, mit einer längeren Pause nach MODEL_, als würde jemand nachdenken. Der Glitch sind nur drei farbige Kopien des Logos, die auseinandergeschoben werden."
+    },
+    "binary": {
+      "title": "BINÄR",
+      "imageLabel": "Das 40C3-Logo aus grünen Nullen und Einsen, die ständig kippen, während diagonal ein helles Band darüberläuft.",
+      "description": "Jede Ziffer kippt in einem von drei Tempi, deshalb kommt der Code nie zur Ruhe. Ziffern gibt es nur dort, wo ein Rasterpunkt in der Logoform landet."
+    },
+    "eye": {
+      "title": "DAS AUGE",
+      "imageLabel": "Das MODEL_-CITIZENS-Logo mit einem Auge im Symbol, das einen suchenden Lichtkegel wirft, während sich neben dem letzten Buchstaben eine schwarze Schattenfigur versteckt.",
+      "description": "Die Figur versteckt sich nur, wenn der Lichtkegel sie wirklich trifft, und immer eine halbe Sekunde zu spät. Wer lange genug hinschaut, sieht das Auge blinzeln."
+    },
+    "tileFlip": {
+      "title": "KACHELN",
+      "imageLabel": "Ein Raster aus Kacheln, die in einer diagonalen Welle umklappen und zwischen dem 40C3-Logo und dem MODEL_-CITIZENS-Logo wechseln.",
+      "description": "Hier ist nichts 3D. Jede Kachel wird nur schmaler und dunkler, und den Rest der Drehung ergänzt dein Kopf."
+    },
+    "assembly": {
+      "title": "MONTAGE",
+      "imageLabel": "Das 40C3-Logo, das sich Teil für Teil über seiner dunklen Kontur zusammensetzt.",
+      "description": "Die dunkle Kontur ist die Aufbauanleitung. Wie Möbel zum Selbstaufbauen, nur ohne Schrauben."
+    },
+    "ledWall": {
+      "title": "LED-WAND",
+      "imageLabel": "Das 40C3-Logo als Raster aus Punkten, über das diagonal Farbstreifen laufen.",
+      "description": "Dasselbe Raster wie bei BINÄR, nur mit Lampen statt Ziffern. Die Farben kommen direkt aus der 40C3-Palette."
+    }
+  }
+}

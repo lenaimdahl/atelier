@@ -1,0 +1,74 @@
+{
+  "common": {
+    "close": "Schließen",
+    "addBook": "Lieblingsbuch teilen",
+    "switchLanguage": "Sprache wechseln"
+  },
+  "components": {
+    "bookPicker": {
+      "search": "Titel oder Autorin",
+      "empty": "Kein Treffer in meiner Bibliothek.",
+      "error": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+      "loadError": "Die Bibliothek ist gerade nicht erreichbar. Bitte versuch es später noch einmal.",
+      "rateLimited": "Zu viele Versuche. Bitte warte kurz und versuch es dann noch einmal."
+    }
+  },
+  "pages": {
+    "home": {
+      "eyebrow": "ATELIER / PORTFOLIO",
+      "title": "Kleine Projekte.",
+      "titleAccent": "Alles in Arbeit.",
+      "subTitle": "Eine Werkstatt für Code, von Frontend über Backend bis Deployment. Alles hier ist in Arbeit, es kann sich also immer mal etwas verändern.",
+      "log": {
+        "title": "system.log",
+        "bookshelf": "bücherregal online",
+        "citizenLab": "citizen lab online",
+        "next": "nächstes projekt kompiliert"
+      },
+      "projects": {
+        "eyebrow": "PROJEKTE",
+        "title": "Aus der Werkstatt",
+        "books": {
+          "title": "Bücherregal",
+          "description": "Ein Regal mit Büchern aus einer Beispielbibliothek mit 100 feministischen Titeln. Daten von der Open Library API, Go-Backend, PostgreSQL."
+        },
+        "citizenLab": {
+          "title": "40C3 Citizen Lab",
+          "description": "Bau deinen eigenen Model Citizen für den 40C3: Gesicht, Farben und Deko wählen, dann als Link teilen oder als SVG herunterladen."
+        }
+      },
+      "stack": {
+        "eyebrow": "STACK",
+        "title": "Was hier läuft"
+      },
+      "footer": "happy hacking"
+    },
+    "books": {
+      "title": "Bücher, die wir lieben",
+      "subTitle": "Such dir ein Buch aus meiner Bibliothek mit 100 feministischen Büchern aus und stell es ins gemeinsame Regal.",
+      "eyebrow": "ATELIER / FEMINISTISCHE BIBLIOTHEK",
+      "dialog": {
+        "eyebrow": "100 FEMINISTISCHE BÜCHER",
+        "title": "Such ein Buch aus meiner Bibliothek"
+      },
+      "library": {
+        "eyebrow": "GEMEINSAMES REGAL",
+        "title": "Lieblingsbücher",
+        "count": "{{count}} Bücher",
+        "picked": "{{count}}x gewählt",
+        "error": "Das Regal kann gerade nicht geladen werden. Bitte versuch es später noch einmal."
+      },
+      "empty": {
+        "title": "Noch steht hier kein Buch.",
+        "description": "Mach den Anfang und such dir ein Buch aus meiner Bibliothek aus."
+      }
+    }
+  },
+  "nav": {
+    "label": "Hauptmenü",
+    "home": "Start",
+    "books": "Bücher",
+    "citizenLab": "Citizen Lab",
+    "logoMotion": "Logo Motion"
+  }
+}
