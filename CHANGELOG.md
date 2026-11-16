@@ -1,3 +1,15 @@
+## [1.0.1](https://github.com/[secure]/atelier/compare/v1.0.0...v1.0.1) (2026-11-16)
+
+### Bug Fixes
+
+* **deps:** bump @tanstack/react-query from 5.105.3 to 5.107.1 ([#62](https://github.com/[secure]/atelier/issues/62)) [ci skip] ([014c47e](https://github.com/[secure]/atelier/commit/014c47ea462de95725ab5cc76b3f23f4157577f2))
+* **deps:** bump axios from 1.21.0 to 1.21.1 ([#64](https://github.com/[secure]/atelier/issues/64)) [ci skip] ([fad3896](https://github.com/[secure]/atelier/commit/fad3896c2720a8c031d84b6243f88043fc3fc901))
+* **deps:** bump i18next from 26.7.1 to 27.1.1 ([#65](https://github.com/[secure]/atelier/issues/65)) [ci skip] ([a9d949e](https://github.com/[secure]/atelier/commit/a9d949e4427c06db32a7f1d4ce2fbd845a88625b))
+* **deps:** bump oxlint from 1.91.0 to 1.93.0 ([#61](https://github.com/[secure]/atelier/issues/61)) [ci skip] ([84d9195](https://github.com/[secure]/atelier/commit/84d9195802bb857a9f5750cb5a5d14b2f4a29e15))
+* **deps:** bump react-i18next from 17.1.12 to 18.0.1 ([#63](https://github.com/[secure]/atelier/issues/63)) ([88893d6](https://github.com/[secure]/atelier/commit/88893d6530466e438f8de06109b023cd6aa5919a))
+* **deps:** bump swagger-typescript-api from 13.13.0 to 13.14.0 ([#60](https://github.com/[secure]/atelier/issues/60)) [ci skip] ([c53ff03](https://github.com/[secure]/atelier/commit/c53ff03f183f4c35d2024d3c38dbebd74f50f67a))
+* **deps:** bump the vite group with 2 updates ([#59](https://github.com/[secure]/atelier/issues/59)) [ci skip] ([4063312](https://github.com/[secure]/atelier/commit/406331271607eada453f2fbb3929bdeea2c3e08f))
+
 ## 1.0.0 (2026-11-15)
 
 ### ⚠ BREAKING CHANGES
