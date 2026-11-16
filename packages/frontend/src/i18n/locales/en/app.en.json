@@ -23,6 +23,7 @@
         "title": "system.log",
         "bookshelf": "bookshelf online",
         "citizenLab": "citizen lab online",
+        "logoMotion": "logo motion online",
         "next": "next project compiling"
       },
       "projects": {
@@ -35,6 +36,10 @@
         "citizenLab": {
           "title": "40C3 Citizen Lab",
           "description": "Build your own model citizen for 40C3: pick a face, colors and decorations, then share it as a link or download it as SVG."
+        },
+        "logoMotion": {
+          "title": "40C3 Logo Motion",
+          "description": "Variations that bring the 40C3 logo to life with code: typing, glitches, flipping digits and color waves, drawn with p5.js."
         }
       },
       "stack": {
