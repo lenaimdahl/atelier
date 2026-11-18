@@ -14,7 +14,7 @@ COPY packages/bookshelf packages/bookshelf
 COPY packages/.env.production packages/.env.production
 RUN pnpm --filter atelier build
 
-FROM nginx-unprivileged:1.31.9-alpine-slim@sha256:c4d0066d8a351f484f6536f8d1c835bad69096057c295ecf852ff1c7ad0288c7
+FROM nginx/nginx-unprivileged:1.31.9-alpine-slim@sha256:c4d0066d8a351f484f6536f8d1c835bad69096057c295ecf852ff1c7ad0288c7
 
 # hadolint ignore=DL3066
 USER root
