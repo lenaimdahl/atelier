@@ -1,5 +1,18 @@
 version: 2
 updates:
+  - package-ecosystem: docker
+    assignees:
+      - lenaimdahl
+    commit-message:
+      prefix: fix(deps)
+    directory: /
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
+    open-pull-requests-limit: 99
+    schedule:
+      interval: daily
   - package-ecosystem: npm
     directory: /
     schedule:
