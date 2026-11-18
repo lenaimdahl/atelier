@@ -1,4 +1,4 @@
-FROM node:26.13.0-alpine AS build
+FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ COPY packages/bookshelf packages/bookshelf
 COPY packages/.env.production packages/.env.production
 RUN pnpm --filter atelier build
 
-FROM nginxinc/nginx-unprivileged:1.31.3-alpine-slim
+FROM sha256:c4d0066d8a351f484f6536f8d1c835bad69096057c295ecf852ff1c7ad0288c7
 
 # hadolint ignore=DL3066
 USER root
