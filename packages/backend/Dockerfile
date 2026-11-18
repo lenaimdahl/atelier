@@ -1,6 +1,7 @@
 FROM golang:1.26.5-alpine AS build
 # hadolint global ignore=DL3059
 WORKDIR /src
+COPY packages/citizen-assets /citizen-assets
 COPY packages/backend/go.mod packages/backend/go.sum ./
 COPY packages/backend/*.go ./
 COPY packages/backend/catalog ./catalog

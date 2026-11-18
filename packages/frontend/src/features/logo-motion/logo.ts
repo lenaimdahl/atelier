@@ -1,5 +1,5 @@
-import iconSvg from "src/assets/40c3-creator/Logos/Logo.svg?raw";
-import textSvg from "src/assets/40c3-creator/Logos/LogoText.svg?raw";
+import iconSvg from "citizen-assets/Logos/Logo.svg?raw";
+import textSvg from "citizen-assets/Logos/LogoText.svg?raw";
 
 type Size = { width: number; height: number };
 

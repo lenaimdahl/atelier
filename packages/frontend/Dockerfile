@@ -11,6 +11,7 @@ RUN pnpm install --frozen-lockfile
 
 COPY packages/frontend packages/frontend
 COPY packages/bookshelf packages/bookshelf
+COPY packages/citizen-assets packages/citizen-assets
 COPY packages/.env.production packages/.env.production
 RUN pnpm --filter atelier build
 
