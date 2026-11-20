@@ -1,3 +1,11 @@
+## [1.2.2](https://github.com/[secure]/atelier/compare/v1.2.1...v1.2.2) (2026-11-20)
+
+### Bug Fixes
+
+* **deps:** bump github.com/jackc/pgx/v5 in /packages/backend ([#72](https://github.com/[secure]/atelier/issues/72)) [ci skip] ([83d8d1f](https://github.com/[secure]/atelier/commit/83d8d1f43f1ee25882a859f78d24e5ebb7cfeff5))
+* **deps:** bump p5 from 2.3.4 to 2.4.0 ([#74](https://github.com/[secure]/atelier/issues/74)) [ci skip] ([a1a372f](https://github.com/[secure]/atelier/commit/a1a372f3f4c2e8a15f341fb2eadef01a4dd81e25))
+* **deps:** bump prettier from 3.9.10 to 3.10.1 ([#73](https://github.com/[secure]/atelier/issues/73)) ([9878446](https://github.com/[secure]/atelier/commit/98784461e18c5cab7e47c5f7181b0ada45826511))
+
 ## [1.2.1](https://github.com/[secure]/atelier/compare/v1.2.0...v1.2.1) (2026-11-18)
 
 ### Bug Fixes
