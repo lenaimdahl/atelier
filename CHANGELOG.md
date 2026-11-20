@@ -1,3 +1,13 @@
+## [1.2.1](https://github.com/[secure]/atelier/compare/v1.2.0...v1.2.1) (2026-11-18)
+
+### Bug Fixes
+
+* **deps:** bump node and nginx ([#70](https://github.com/[secure]/atelier/issues/70)) ([75e1724](https://github.com/[secure]/atelier/commit/75e1724426b1659c3ccb72d128c74f2ee2de38e6))
+
+### Miscellaneous Chores
+
+* add Docker updates ([#71](https://github.com/[secure]/atelier/issues/71)) [ci skip] ([fa22d92](https://github.com/[secure]/atelier/commit/fa22d92957671c34e9fadbf1fb6e6a0fb345da6c))
+
 ## [1.2.0](https://github.com/[secure]/atelier/compare/v1.1.0...v1.2.0) (2026-11-16)
 
 ### Features
