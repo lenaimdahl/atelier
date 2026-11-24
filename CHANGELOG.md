@@ -1,3 +1,9 @@
+## [1.2.3](https://github.com/[secure]/atelier/compare/v1.2.2...v1.2.3) (2026-11-24)
+
+### Bug Fixes
+
+* **deps:** Bump nginx-unprivileged to 1.31.10 ([147a0b6](https://github.com/[secure]/atelier/commit/147a0b619164846baa77c4c389651a6ee116814f))
+
 ## [1.2.2](https://github.com/[secure]/atelier/compare/v1.2.1...v1.2.2) (2026-11-20)
 
 ### Bug Fixes
