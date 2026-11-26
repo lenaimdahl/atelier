@@ -12,6 +12,24 @@ import { Score } from "src/features/contrast-lab/report/Score";
 import { Suggestions } from "src/features/contrast-lab/report/Suggestions";
 import "src/features/contrast-lab/styles.css";
 
+interface RandomButtonProps {
+  className: string;
+  onChange: (pair: ColorPair) => void;
+}
+
+function RandomButton({ className, onChange }: RandomButtonProps) {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      className={`contrast-action ${className}`}
+      onClick={() => onChange(randomReadablePair())}
+    >
+      {t("pages.contrastLab.randomize")}
+    </button>
+  );
+}
+
 interface ContrastWorkbenchProps {
   pair: ColorPair;
   onChange: (pair: ColorPair) => void;
@@ -24,6 +42,7 @@ export function ContrastWorkbench({ pair, onChange }: ContrastWorkbenchProps) {
 
   return (
     <div className="contrast-desk">
+      <RandomButton className="contrast-random-mobile" onChange={onChange} />
       <ContrastPoster pair={pair} title={title} />
 
       <section
@@ -73,13 +92,10 @@ export function ContrastWorkbench({ pair, onChange }: ContrastWorkbenchProps) {
           >
             {t("pages.contrastLab.swap")}
           </button>
-          <button
-            type="button"
-            className="contrast-action"
-            onClick={() => onChange(randomReadablePair())}
-          >
-            {t("pages.contrastLab.randomize")}
-          </button>
+          <RandomButton
+            className="contrast-random-desktop"
+            onChange={onChange}
+          />
         </div>
       </section>
     </div>

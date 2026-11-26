@@ -59,6 +59,10 @@
   grid-area: poster;
 }
 
+.contrast-random-mobile {
+  display: none;
+}
+
 .contrast-score {
   grid-area: score;
   display: flex;
@@ -122,6 +126,24 @@
 }
 
 @media (max-width: 720px) {
+  .contrast-desk {
+    grid-template-areas:
+      "random"
+      "poster"
+      "score"
+      "controls";
+  }
+
+  .contrast-random-mobile {
+    display: block;
+    grid-area: random;
+    justify-self: start;
+  }
+
+  .contrast-random-desktop {
+    display: none;
+  }
+
   .contrast-controls {
     grid-template-columns: minmax(0, 1fr);
   }
