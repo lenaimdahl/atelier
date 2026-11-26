@@ -1,0 +1,38 @@
+.remark {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.remark-title {
+  margin: 0;
+  font-family: var(--cl-serif);
+  font-size: var(--fs-lg);
+  font-style: italic;
+}
+
+.remark-goal {
+  margin: 0;
+  color: var(--frame-muted);
+  font-size: var(--fs-sm);
+}
+
+.remark-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-sm);
+}
+
+.remark-row i {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--frame-line);
+  border-radius: 50%;
+}
+
+.remark-row b {
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}

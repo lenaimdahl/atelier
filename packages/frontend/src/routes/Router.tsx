@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "src/components/Layout";
 import Books from "src/pages/Books";
+import { ContrastLab } from "src/pages/ContrastLab";
 import Home from "src/pages/Home";
 import { PATHS } from "src/routes/paths";
 
@@ -15,6 +16,7 @@ export default function Router() {
         <Route element={<Layout />}>
           <Route path={PATHS.HOME} element={<Home />} />
           <Route path={PATHS.BOOKS} element={<Books />} />
+          <Route path={PATHS.CONTRASTLAB} element={<ContrastLab />} />
           <Route
             path={`${PATHS.CITIZENLAB}/:code?`}
             element={

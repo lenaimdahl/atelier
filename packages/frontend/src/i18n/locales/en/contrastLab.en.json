@@ -1,0 +1,55 @@
+{
+  "eyebrow": "Atelier / Contrast Lab",
+  "titleFirstLine": "Mind the",
+  "titleSecondLine": "contrast.",
+  "description": "Pick any two colours. The lab works out the contrast ratio following WCAG 2.2, shows your type live and suggests the nearest colour that passes.",
+  "colorsLabel": "Pick colours",
+  "text": "Text colour",
+  "background": "Background",
+  "swap": "Swap colours",
+  "randomize": "Random colours",
+  "apply": "Apply",
+  "grades": {
+    "aaa": "Ideal",
+    "aa": "Requirement met",
+    "large": "Headings only",
+    "fail": "Fails"
+  },
+  "report": {
+    "title": "Report card",
+    "element": "Element",
+    "required": "Required",
+    "ideal": "Ideal",
+    "headings": "Headings",
+    "body": "Body text",
+    "controls": "Button borders and icons",
+    "pass": "Yes",
+    "fail": "No",
+    "from": "from {{ratio}} : 1",
+    "none": "no level",
+    "note": "Required means WCAG AA, which accessibility laws ask for. Ideal means WCAG AAA, even easier to read. Headings are text from 24 px, or from 18.66 px in bold."
+  },
+  "remark": {
+    "improve": "Could do better.",
+    "perfect": "Exemplary. Nothing to add.",
+    "goalAa": "To meet the requirement:",
+    "goalAaa": "To make it ideal:"
+  },
+  "poster": {
+    "title": "Good type needs contrast",
+    "subtitle": "Heading from 24 px",
+    "body": "And this is how regular 16 px body text reads. People with low vision, reading in sunlight or on an old screen need clear contrast.",
+    "button": "Sign up",
+    "link": "Learn more"
+  },
+  "footerLeft": "Contrast Lab",
+  "footer": "Readable for everyone.",
+  "titleField": "Your title",
+  "hexLabel": "{{slot}} as hex value",
+  "wheelOpen": "Open colour wheel for {{slot}}",
+  "sliders": {
+    "hue": "Hue",
+    "saturation": "Saturation",
+    "lightness": "Lightness"
+  }
+}
