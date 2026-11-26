@@ -10,7 +10,7 @@
   margin: 0;
   color: var(--grade);
   font-family: var(--cl-serif);
-  font-size: clamp(4.4rem, 13vh, 7.2rem);
+  font-size: clamp(3.6rem, 11vh, 6.4rem);
   font-variant-numeric: tabular-nums;
   line-height: 0.85;
   transition: color 220ms;
@@ -28,7 +28,7 @@
   border-radius: 999px;
   color: var(--grade);
   font-family: var(--cl-serif);
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   white-space: nowrap;
 }
 
@@ -53,7 +53,7 @@
   height: 22px;
   margin-top: 4px;
   color: var(--frame-muted);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
 }
 

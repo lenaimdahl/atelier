@@ -14,7 +14,7 @@
 .contrast-label {
   margin: 0;
   color: var(--frame-muted);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -34,7 +34,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--frame-text);
-  font-size: 0.75rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
@@ -63,10 +63,9 @@
   grid-area: score;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-height: 0;
-  padding: 20px 22px;
-  overflow: auto;
+  padding: 18px 20px;
 }
 
 .contrast-controls {

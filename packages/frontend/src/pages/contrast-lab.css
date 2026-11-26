@@ -16,6 +16,10 @@
   --grade-aa: #23507a;
   --grade-large: #8a5a0b;
   --grade-fail: #c8102e;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
 
   font-family: var(--cl-sans);
 }
@@ -38,6 +42,7 @@
 
 .contrast-page {
   width: min(100%, 1440px);
+  line-height: 1.5;
   margin: 0 auto;
   padding: 0 48px 40px;
 }
@@ -51,8 +56,7 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   gap: 14px;
-  height: calc(100svh - 81px);
-  min-height: 560px;
+  min-height: max(560px, calc(100svh - 81px));
   padding-block: 16px;
 }
 
@@ -67,14 +71,14 @@
 .contrast-eyebrow {
   margin: 0;
   color: var(--frame-accent);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .contrast-intro h1 {
-  margin: 2px 0 0;
+  margin: 10px 0 0;
   font-family: var(--cl-serif);
   font-size: 2.6rem;
   font-weight: 400;
@@ -89,8 +93,8 @@
   max-width: 56ch;
   margin: 0;
   color: var(--frame-muted);
-  font-size: 0.88rem;
-  line-height: 1.5;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
 }
 
 .contrast-footer {
@@ -101,18 +105,17 @@
   padding-top: 18px;
   border-top: 1px solid var(--frame-line);
   color: var(--frame-muted);
-  font-size: 0.75rem;
+  font-size: var(--fs-sm);
 }
 
 .contrast-footer span:first-child {
   font-family: var(--cl-serif);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   color: var(--frame-text);
 }
 
 @media (max-width: 1100px) {
   .contrast-stage {
-    height: auto;
     min-height: 0;
   }
 }

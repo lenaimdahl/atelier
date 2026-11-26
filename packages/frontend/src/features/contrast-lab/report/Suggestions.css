@@ -1,20 +1,20 @@
 .remark {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .remark-title {
   margin: 0;
   font-family: var(--cl-serif);
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
   font-style: italic;
 }
 
 .remark-goal {
   margin: 0;
   color: var(--frame-muted);
-  font-size: 0.75rem;
+  font-size: var(--fs-sm);
 }
 
 .remark-row {
@@ -22,7 +22,7 @@
   grid-template-columns: 26px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
 }
 
 .remark-row i {
