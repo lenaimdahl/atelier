@@ -1,0 +1,135 @@
+:root:has(.contrast-shell) {
+  background: #ecebe6;
+}
+
+.app-shell.contrast-shell {
+  --frame-bg: #ecebe6;
+  --frame-text: #13213c;
+  --frame-muted: #555d6b;
+  --frame-accent: #c8102e;
+  --frame-on-accent: #fff;
+  --frame-line: rgba(19, 33, 60, 0.16);
+  --cl-paper: #fbfaf6;
+  --cl-serif: "DM Serif Display", Georgia, serif;
+  --cl-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --grade-aaa: #1f4d3a;
+  --grade-aa: #23507a;
+  --grade-large: #8a5a0b;
+  --grade-fail: #c8102e;
+
+  font-family: var(--cl-sans);
+}
+
+.contrast-shell .brand-mark {
+  font-family: var(--cl-serif);
+  font-size: 1.3rem;
+}
+
+.contrast-shell .main-nav a,
+.contrast-shell .topbar .language-button {
+  font-family: var(--cl-sans);
+  letter-spacing: 0.06em;
+}
+
+.contrast-shell .topbar .language-button {
+  border-width: 1px;
+  border-radius: 999px;
+}
+
+.contrast-page {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 0 48px 40px;
+}
+
+.contrast-page :focus-visible {
+  outline: 2px solid var(--frame-accent);
+  outline-offset: 2px;
+}
+
+.contrast-stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+  height: calc(100svh - 81px);
+  min-height: 560px;
+  padding-block: 16px;
+}
+
+.contrast-intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px 32px;
+}
+
+.contrast-eyebrow {
+  margin: 0;
+  color: var(--frame-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.contrast-intro h1 {
+  margin: 2px 0 0;
+  font-family: var(--cl-serif);
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.contrast-intro h1 em {
+  color: var(--frame-accent);
+}
+
+.contrast-lede {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--frame-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.contrast-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--frame-line);
+  color: var(--frame-muted);
+  font-size: 0.75rem;
+}
+
+.contrast-footer span:first-child {
+  font-family: var(--cl-serif);
+  font-size: 0.95rem;
+  color: var(--frame-text);
+}
+
+@media (max-width: 1100px) {
+  .contrast-stage {
+    height: auto;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .contrast-page {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+}
+
+@media (max-width: 720px) {
+  .contrast-page {
+    padding: 0 16px 32px;
+  }
+
+  .contrast-intro h1 {
+    font-size: 2.1rem;
+  }
+}

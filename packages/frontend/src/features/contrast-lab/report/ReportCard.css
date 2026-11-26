@@ -1,0 +1,78 @@
+.report {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.report th,
+.report td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--frame-line);
+  text-align: left;
+}
+
+.report thead th {
+  color: var(--frame-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.report tbody th {
+  font-weight: 500;
+}
+
+.report thead th small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.report td,
+.report thead th:not(:first-child) {
+  text-align: center;
+}
+
+.report td {
+  color: var(--frame-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-threshold {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.66rem;
+}
+
+.report-none {
+  font-size: 0.72rem;
+}
+
+.mark {
+  display: inline-block;
+  min-width: 48px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.mark-pass {
+  background: var(--grade-aaa);
+}
+
+.mark-fail {
+  background: var(--grade-fail);
+}
+
+.report-note {
+  margin: 0;
+  color: var(--frame-muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}

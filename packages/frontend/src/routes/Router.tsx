@@ -16,7 +16,7 @@ export default function Router() {
         <Route element={<Layout />}>
           <Route path={PATHS.HOME} element={<Home />} />
           <Route path={PATHS.BOOKS} element={<Books />} />
-          <Route path={PATHS.CONTRASTLAB} element={<ContrastLab/>}/>
+          <Route path={PATHS.CONTRASTLAB} element={<ContrastLab />} />
           <Route
             path={`${PATHS.CITIZENLAB}/:code?`}
             element={

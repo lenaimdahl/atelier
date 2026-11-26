@@ -10,7 +10,7 @@ const PAGES = [
   { path: PATHS.BOOKS, titleKey: "nav.books", shellClass: "app-shell" },
   { path: PATHS.CITIZENLAB, titleKey: "nav.citizenLab", shellClass: "app-shell terminal-shell" },
   { path: PATHS.LOGOMOTION, titleKey: "nav.logoMotion", shellClass: "app-shell terminal-shell" },
-  { path: PATHS.CONTRASTLAB, titleKey: "nav.contrastLab", shellClass: "app-shell terminal-shell"},
+  { path: PATHS.CONTRASTLAB, titleKey: "nav.contrastLab", shellClass: "app-shell contrast-shell" },
 ] as const;
 
 export function Layout() {

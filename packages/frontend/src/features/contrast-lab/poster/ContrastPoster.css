@@ -1,0 +1,84 @@
+.contrast-poster {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 0;
+  padding: 26px 32px;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(19, 33, 60, 0.08),
+    0 18px 40px -24px rgba(19, 33, 60, 0.45);
+  transition:
+    background 220ms,
+    color 220ms;
+}
+
+.contrast-poster p {
+  margin: 0;
+}
+
+.contrast-poster-title {
+  font-family: var(--cl-serif);
+  font-size: clamp(2.4rem, 8vh, 4.8rem);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.contrast-poster-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contrast-poster-sub {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.contrast-poster-body {
+  max-width: 52ch;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.contrast-poster-ui {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.contrast-poster-button {
+  padding: 7px 16px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.contrast-poster-ui u {
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .contrast-poster {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 720px) {
+  .contrast-poster {
+    min-height: 0;
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contrast-poster {
+    transition: none;
+  }
+}
