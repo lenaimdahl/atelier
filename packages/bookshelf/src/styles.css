@@ -2,27 +2,27 @@
   margin-top: 64px;
   padding: 34px;
   background: #fff;
-  border-top: 6px solid #fa3b30;
+  border-top: 6px solid var(--books-panel);
 }
 body:has(.dialog-panel[open]) {
   overflow: hidden;
 }
 .dialog-panel::backdrop {
-  background: rgba(0, 51, 254, 0.72);
+  background: color-mix(in srgb, var(--books-ink) 72%, transparent);
 }
 .dialog-panel {
-  color: #0033fe;
+  color: var(--books-ink);
   width: min(680px, calc(100% - 40px));
   max-height: calc(100svh - 40px);
   margin: auto;
   overflow: auto;
   overscroll-behavior: contain;
-  box-shadow: 12px 12px 0 #fa3b30;
+  box-shadow: 12px 12px 0 var(--books-panel);
 }
 .icon-button {
-  border: 2px solid #0033fe;
+  border: 2px solid var(--books-ink);
   background: transparent;
-  color: #0033fe;
+  color: var(--books-ink);
   width: 38px;
   height: 38px;
   font:
@@ -30,24 +30,25 @@ body:has(.dialog-panel[open]) {
     sans-serif;
 }
 .icon-button:hover {
-  background: #0033fe;
+  background: var(--books-ink);
   color: #fff;
 }
 .book-picker input {
   width: 100%;
-  border: 2px solid #d7dce8;
+  border: 2px solid var(--books-line);
   border-radius: 0;
   padding: 14px;
-  color: #0033fe;
-  background: #f8f9fc;
+  color: var(--books-ink);
+  background: var(--books-surface);
   outline: 0;
 }
 .book-picker input:focus {
-  border-color: #0033fe;
+  border-color: var(--books-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--books-ink) 18%, transparent);
 }
 .book-picker-empty {
   margin: 18px 0 0;
-  color: #58647c;
+  color: var(--books-muted);
 }
 .book-picker-list {
   display: grid;
@@ -67,13 +68,13 @@ body:has(.dialog-panel[open]) {
   gap: 14px;
   padding: 8px;
   border: 2px solid transparent;
-  background: #f8f9fc;
-  color: #0033fe;
+  background: var(--books-surface);
+  color: var(--books-ink);
   text-align: left;
 }
 .book-picker-item:hover,
 .book-picker-item:focus-visible {
-  border-color: #0033fe;
+  border-color: var(--books-ink);
   outline: 0;
 }
 .book-picker-item:disabled {
@@ -89,7 +90,7 @@ body:has(.dialog-panel[open]) {
 }
 .book-picker-item small {
   margin-top: 3px;
-  color: #58647c;
+  color: var(--books-muted);
 }
 .empty-state {
   display: flex;
@@ -97,10 +98,10 @@ body:has(.dialog-panel[open]) {
   gap: 24px;
   min-height: 180px;
   padding: 32px;
-  border: 2px dashed #b9c1d4;
+  border: 2px dashed var(--books-line);
 }
 .empty-mark {
-  color: #fa3b30;
+  color: var(--books-panel);
   font:
     700 3.5rem Arial,
     sans-serif;
@@ -111,12 +112,13 @@ body:has(.dialog-panel[open]) {
 }
 .empty-state p {
   margin-bottom: 0;
-  color: #58647c;
+  color: var(--books-muted);
   font-size: 1.05rem;
 }
 .book-list {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -125,10 +127,11 @@ body:has(.dialog-panel[open]) {
   display: grid;
   grid-template-columns: 54px 1fr auto;
   align-items: center;
-  gap: 18px;
-  padding: 22px 24px;
+  gap: 20px;
+  padding: 20px 22px;
   background: #fff;
-  border-left: 6px solid #0033fe;
+  border-left: 6px solid var(--books-ink);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--books-ink) 8%, transparent);
 }
 .book-cover {
   width: 54px;
@@ -136,19 +139,25 @@ body:has(.dialog-panel[open]) {
   display: grid;
   place-items: center;
   object-fit: cover;
-  background: #e8ebf3;
-  color: #fa3b30;
+  background: var(--books-line);
+  color: var(--books-panel);
   font:
     700 0.85rem Arial,
     sans-serif;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--books-ink) 14%, transparent);
+}
+.book-details {
+  min-width: 0;
 }
 .book-details h3 {
-  margin-bottom: 5px;
-  font-size: 1.45rem;
+  margin-bottom: 6px;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 .book-details p,
 .book-details small {
-  color: #58647c;
+  color: var(--books-muted);
 }
 .book-details p {
   margin-bottom: 5px;
@@ -158,12 +167,14 @@ body:has(.dialog-panel[open]) {
 }
 .status-badge {
   padding: 7px 10px;
-  color: #fff;
-  background: #0033fe;
+  color: var(--books-ink);
+  background: var(--books-highlight);
   font:
-    700 0.68rem Arial,
+    700 0.75rem Arial,
     sans-serif;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 @media (max-width: 720px) {
