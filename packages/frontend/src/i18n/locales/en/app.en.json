@@ -24,6 +24,7 @@
         "bookshelf": "bookshelf online",
         "citizenLab": "citizen lab online",
         "logoMotion": "logo motion online",
+        "contrastLab": "contrast lab online",
         "next": "next project compiling"
       },
       "projects": {
@@ -40,6 +41,10 @@
         "logoMotion": {
           "title": "40C3 Logo Motion",
           "description": "Variations that bring the 40C3 logo to life with code: typing, glitches, flipping digits and color waves, drawn with p5.js."
+        },
+        "contrastLab": {
+          "title": "Contrast Lab",
+          "description": "Pick two colours and see right away whether text is readable: WCAG 2.2 contrast, required and ideal level per element, and suggestions for the nearest colour that passes."
         }
       },
       "stack": {

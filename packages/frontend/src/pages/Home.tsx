@@ -10,6 +10,11 @@ const STACK = [
   "React",
   "TypeScript",
   "Vite",
+  "React Router",
+  "TanStack Query",
+  "i18next",
+  "p5.js",
+  "culori",
   "Vitest",
   "pnpm workspaces",
   "Go",
@@ -19,9 +24,10 @@ const STACK = [
 ];
 
 const PROJECTS = [
-  { id: "books", path: PATHS.BOOKS, number: "0x01" },
-  { id: "citizenLab", path: PATHS.CITIZENLAB, number: "0x02" },
-  { id: "logoMotion", path: PATHS.LOGOMOTION, number: "0x03" },
+  { id: "contrastLab", path: PATHS.CONTRASTLAB, number: "0x01" },
+  { id: "books", path: PATHS.BOOKS, number: "0x02" },
+  { id: "citizenLab", path: PATHS.CITIZENLAB, number: "0x03" },
+  { id: "logoMotion", path: PATHS.LOGOMOTION, number: "0x04" },
 ] as const;
 
 interface PromptProps {
@@ -61,6 +67,10 @@ function Home() {
             <span>{t("pages.home.log.title")}</span>
           </div>
           <ul>
+            <li>
+              <span className="log-ok">[ OK ]</span>{" "}
+              {t("pages.home.log.contrastLab")}
+            </li>
             <li>
               <span className="log-ok">[ OK ]</span>{" "}
               {t("pages.home.log.bookshelf")}

@@ -37,10 +37,10 @@ export function Layout() {
           <NavLink to={PATHS.HOME} end>
             {t("nav.home")}
           </NavLink>
+          <NavLink to={PATHS.CONTRASTLAB}>{t("nav.contrastLab")}</NavLink>
           <NavLink to={PATHS.BOOKS}>{t("nav.books")}</NavLink>
           <NavLink to={PATHS.CITIZENLAB}>{t("nav.citizenLab")}</NavLink>
           <NavLink to={PATHS.LOGOMOTION}>{t("nav.logoMotion")}</NavLink>
-          <NavLink to={PATHS.CONTRASTLAB}>{t("nav.contrastLab")}</NavLink>
         </nav>
         <LanguageSwitcher />
       </header>
