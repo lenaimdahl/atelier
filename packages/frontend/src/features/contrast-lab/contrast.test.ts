@@ -7,6 +7,7 @@ import {
   hexToHsl,
   hslToHex,
   parseHex,
+  randomReadablePair,
   suggestColor,
   WCAG,
 } from "src/features/contrast-lab/contrast";
@@ -80,4 +81,12 @@ test("converts between hex and HSL", () => {
   expect(hslToHex([220, 52, 16])).toBe(
     hslToHex(hexToHsl(hslToHex([220, 52, 16]))),
   );
+});
+
+test("randomReadablePair always meets the AA requirement", () => {
+  for (let i = 0; i < 20; i++) {
+    const { text, background } = randomReadablePair();
+    expect(parseHex(text)).toBe(text);
+    expect(contrastRatio(text, background)).toBeGreaterThanOrEqual(WCAG.AA);
+  }
 });

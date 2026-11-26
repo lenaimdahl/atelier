@@ -2,7 +2,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ColorPair } from "src/features/contrast-lab/colorPair";
 import { ColorPicker } from "src/features/contrast-lab/color-picker/ColorPicker";
-import { contrastRatio } from "src/features/contrast-lab/contrast";
+import {
+  contrastRatio,
+  randomReadablePair,
+} from "src/features/contrast-lab/contrast";
 import { ContrastPoster } from "src/features/contrast-lab/poster/ContrastPoster";
 import { ReportCard } from "src/features/contrast-lab/report/ReportCard";
 import { Score } from "src/features/contrast-lab/report/Score";
@@ -69,6 +72,13 @@ export function ContrastWorkbench({ pair, onChange }: ContrastWorkbenchProps) {
             }
           >
             {t("pages.contrastLab.swap")}
+          </button>
+          <button
+            type="button"
+            className="contrast-action"
+            onClick={() => onChange(randomReadablePair())}
+          >
+            {t("pages.contrastLab.randomize")}
           </button>
         </div>
       </section>

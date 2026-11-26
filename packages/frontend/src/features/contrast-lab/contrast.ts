@@ -1,4 +1,12 @@
-import { formatHex, hsl, parse, wcagContrast, wcagLuminance } from "culori";
+import {
+  formatHex,
+  hsl,
+  parse,
+  random,
+  wcagContrast,
+  wcagLuminance,
+} from "culori";
+import type { ColorPair } from "src/features/contrast-lab/colorPair";
 
 export const WCAG = {
   LARGE: 3,
@@ -68,4 +76,15 @@ export function suggestColor(color: string, fixed: string, target: number) {
     }
   }
   return null;
+}
+
+function randomColor() {
+  return formatHex(random());
+}
+
+export function randomReadablePair(): ColorPair {
+  const pair = { text: randomColor(), background: randomColor() };
+  return contrastRatio(pair.text, pair.background) >= WCAG.AA
+    ? pair
+    : randomReadablePair();
 }
