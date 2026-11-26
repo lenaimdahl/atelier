@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/[secure]/atelier/compare/v1.2.3...v1.3.0) (2026-11-26)
+
+### Features
+
+* add contrast lab with live WCAG score, report card and colour picker ([#80](https://github.com/[secure]/atelier/issues/80)) ([70fea57](https://github.com/[secure]/atelier/commit/70fea5729db735b8fa27b075988f96ae49b254e8))
+
 ## [1.2.3](https://github.com/[secure]/atelier/compare/v1.2.2...v1.2.3) (2026-11-24)
 
 ### Bug Fixes
