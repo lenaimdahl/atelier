@@ -25,9 +25,9 @@ const STACK = [
 
 const PROJECTS = [
   { id: "contrastLab", path: PATHS.CONTRASTLAB, number: "0x01" },
-  { id: "books", path: PATHS.BOOKS, number: "0x02" },
-  { id: "citizenLab", path: PATHS.CITIZENLAB, number: "0x03" },
-  { id: "logoMotion", path: PATHS.LOGOMOTION, number: "0x04" },
+  { id: "citizenLab", path: PATHS.CITIZENLAB, number: "0x02" },
+  { id: "logoMotion", path: PATHS.LOGOMOTION, number: "0x03" },
+  { id: "books", path: PATHS.BOOKS, number: "0x04" },
 ] as const;
 
 interface PromptProps {
@@ -73,15 +73,15 @@ function Home() {
             </li>
             <li>
               <span className="log-ok">[ OK ]</span>{" "}
-              {t("pages.home.log.bookshelf")}
-            </li>
-            <li>
-              <span className="log-ok">[ OK ]</span>{" "}
               {t("pages.home.log.citizenLab")}
             </li>
             <li>
               <span className="log-ok">[ OK ]</span>{" "}
               {t("pages.home.log.logoMotion")}
+            </li>
+            <li>
+              <span className="log-ok">[ OK ]</span>{" "}
+              {t("pages.home.log.bookshelf")}
             </li>
             <li>
               <span className="log-pending">[ .. ]</span>{" "}
