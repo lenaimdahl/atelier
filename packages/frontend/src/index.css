@@ -14,6 +14,10 @@
   background: #14291e;
 }
 
+:root:has(.books-page) {
+  background: #f6f1e7;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -114,14 +118,28 @@ button {
   border-bottom-color: var(--frame-accent);
 }
 
+.app-shell:has(.books-page) {
+  --books-ink: #64116b;
+  --books-panel: #d62839;
+  --books-accent-text: #b01e2f;
+  --books-highlight: #ffd23f;
+  --books-paper: #f6f1e7;
+  --books-surface: #faf7f1;
+  --books-muted: #5f5a52;
+  --books-line: #ddd5c6;
+  --frame-bg: var(--books-paper);
+  --frame-text: var(--books-ink);
+  --frame-accent: var(--books-ink);
+  --frame-line: color-mix(in srgb, var(--books-ink) 35%, transparent);
+}
 .books-page {
   max-width: 1180px;
   margin: 0 auto;
   padding: 30px 28px 80px;
-  color: #0033fe;
+  color: var(--books-ink);
 }
 .books-page .eyebrow {
-  color: #fa3b30;
+  color: var(--books-accent-text);
 }
 
 .hero-banner {
@@ -129,9 +147,9 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   overflow: hidden;
-  background: #0033fe;
+  background: var(--books-ink);
   color: #fff;
-  box-shadow: 12px 12px 0 #fff022;
+  box-shadow: 12px 12px 0 var(--books-highlight);
 }
 
 .hero-copy {
@@ -143,14 +161,14 @@ button {
 }
 .eyebrow {
   margin: 0 0 18px;
-  color: #8a8478;
+  color: #6b675f;
   font:
-    700 0.72rem/1.2 Arial,
+    700 0.75rem/1.2 Arial,
     sans-serif;
   letter-spacing: 0.16em;
 }
 .hero-banner .eyebrow {
-  color: #fa3b30;
+  color: var(--books-highlight);
 }
 h1,
 h2,
@@ -177,36 +195,39 @@ h1 {
   min-height: 300px;
   display: grid;
   place-items: center;
-  position: relative;
-  background-color: #fa3b30;
+  container-type: size;
+  background-color: var(--books-panel);
   background-image: repeating-linear-gradient(
     135deg,
     transparent 0 28px,
-    rgba(16, 45, 105, 0.22) 29px 30px
+    color-mix(in srgb, var(--books-ink) 22%, transparent) 29px 30px
   );
 }
-.hero-image::before {
+.hero-image::after {
   content: "";
-  width: 58%;
+  width: min(88cqw, 92cqh);
   aspect-ratio: 1;
-  border: 2px solid #0033fe;
-  transform: rotate(12deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Crect x='12' y='26.5' width='18' height='3.5' fill='%2386198f'/%3E%3Crect x='13.5' y='26.5' width='1' height='3.5' fill='%23ffd23f'/%3E%3Crect x='27.5' y='26.5' width='1' height='3.5' fill='%23ffd23f'/%3E%3C/g%3E%3Cg transform='rotate(-3 21.0 24.75)'%3E%3Crect x='13' y='23' width='16' height='3.5' fill='%231f9d55'/%3E%3Crect x='14.5' y='23' width='1' height='3.5' fill='%2386198f'/%3E%3Crect x='26.5' y='23' width='1' height='3.5' fill='%2386198f'/%3E%3C/g%3E%3Cg transform='rotate(2 20.5 21.25)'%3E%3Crect x='12' y='19.5' width='17' height='3.5' fill='%23ffd23f'/%3E%3Crect x='13.5' y='19.5' width='1' height='3.5' fill='%2386198f'/%3E%3Crect x='26.5' y='19.5' width='1' height='3.5' fill='%2386198f'/%3E%3C/g%3E%3Cg transform='rotate(-21 34 30)'%3E%3Crect x='34' y='14' width='4' height='16' fill='%23b48cff'/%3E%3Crect x='34' y='16' width='4' height='1' fill='%2386198f'/%3E%3Crect x='34' y='26.5' width='4' height='1' fill='%2386198f'/%3E%3C/g%3E%3Cg%3E%3Crect x='38' y='16' width='4' height='14' fill='%23111111'/%3E%3Crect x='38' y='18' width='4' height='1' fill='%23ffd23f'/%3E%3Crect x='38' y='26.5' width='4' height='1' fill='%23ffd23f'/%3E%3C/g%3E%3Crect x='10' y='30' width='34' height='2.5' fill='%23111111'/%3E%3Crect x='13' y='32.5' width='2' height='5' fill='%23111111'/%3E%3Crect x='39' y='32.5' width='2' height='5' fill='%23111111'/%3E%3Cg%3E%3Crect x='54' y='41' width='4' height='15' fill='%23ffd23f'/%3E%3Crect x='54' y='43' width='4' height='1' fill='%23111111'/%3E%3Crect x='54' y='52.5' width='4' height='1' fill='%23111111'/%3E%3C/g%3E%3Cg%3E%3Crect x='58' y='38' width='3' height='18' fill='%231f9d55'/%3E%3Crect x='58' y='40' width='3' height='1' fill='%23ffd23f'/%3E%3Crect x='58' y='52.5' width='3' height='1' fill='%23ffd23f'/%3E%3C/g%3E%3Cg%3E%3Crect x='61' y='43' width='5' height='13' fill='%232f6fe4'/%3E%3Crect x='61' y='45' width='5' height='1' fill='%23ffd23f'/%3E%3Crect x='61' y='52.5' width='5' height='1' fill='%23ffd23f'/%3E%3C/g%3E%3Cg%3E%3Crect x='66' y='39' width='4' height='17' fill='%2386198f'/%3E%3Crect x='66' y='41' width='4' height='1' fill='%23ffd23f'/%3E%3Crect x='66' y='52.5' width='4' height='1' fill='%23ffd23f'/%3E%3C/g%3E%3Cg transform='rotate(-18.2 75 56)'%3E%3Crect x='75' y='40' width='4' height='16' fill='%23111111'/%3E%3Crect x='75' y='42' width='4' height='1' fill='%23ffd23f'/%3E%3Crect x='75' y='52.5' width='4' height='1' fill='%23ffd23f'/%3E%3C/g%3E%3Cg%3E%3Crect x='81' y='42' width='5' height='14' fill='%23f6f1e7'/%3E%3Crect x='81' y='44' width='5' height='1' fill='%2386198f'/%3E%3Crect x='81' y='52.5' width='5' height='1' fill='%2386198f'/%3E%3C/g%3E%3Crect x='52' y='56' width='36' height='2.5' fill='%23111111'/%3E%3Crect x='55' y='58.5' width='2' height='5' fill='%23111111'/%3E%3Crect x='83' y='58.5' width='2' height='5' fill='%23111111'/%3E%3Cg%3E%3Crect x='20' y='80.5' width='16' height='3.5' fill='%23111111'/%3E%3Crect x='21.5' y='80.5' width='1' height='3.5' fill='%23ffd23f'/%3E%3Crect x='33.5' y='80.5' width='1' height='3.5' fill='%23ffd23f'/%3E%3C/g%3E%3Cg transform='rotate(2 28.0 78.75)'%3E%3Crect x='21' y='77' width='14' height='3.5' fill='%232f6fe4'/%3E%3Crect x='22.5' y='77' width='1' height='3.5' fill='%23ffd23f'/%3E%3Crect x='32.5' y='77' width='1' height='3.5' fill='%23ffd23f'/%3E%3C/g%3E%3Cg transform='rotate(-2 27.5 75.25)'%3E%3Crect x='20' y='73.5' width='15' height='3.5' fill='%231f9d55'/%3E%3Crect x='21.5' y='73.5' width='1' height='3.5' fill='%2386198f'/%3E%3Crect x='32.5' y='73.5' width='1' height='3.5' fill='%2386198f'/%3E%3C/g%3E%3Cg%3E%3Crect x='40' y='68' width='4' height='16' fill='%2386198f'/%3E%3Crect x='40' y='70' width='4' height='1' fill='%23ffd23f'/%3E%3Crect x='40' y='80.5' width='4' height='1' fill='%23ffd23f'/%3E%3C/g%3E%3Cg%3E%3Crect x='44' y='71' width='5' height='13' fill='%23ffd23f'/%3E%3Crect x='44' y='73' width='5' height='1' fill='%2386198f'/%3E%3Crect x='44' y='80.5' width='5' height='1' fill='%2386198f'/%3E%3C/g%3E%3Cg%3E%3Crect x='49' y='69' width='4' height='15' fill='%231f9d55'/%3E%3Crect x='49' y='71' width='4' height='1' fill='%23b48cff'/%3E%3Crect x='49' y='80.5' width='4' height='1' fill='%23b48cff'/%3E%3C/g%3E%3Crect x='18' y='84' width='38' height='2.5' fill='%23111111'/%3E%3Crect x='21' y='86.5' width='2' height='5' fill='%23111111'/%3E%3Crect x='51' y='86.5' width='2' height='5' fill='%23111111'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .primary-button {
   border: 0;
-  background: #fa3b30;
-  color: #fff;
+  background: var(--books-highlight);
+  color: var(--books-ink);
   font:
     700 0.92rem Arial,
     sans-serif;
   padding: 15px 20px;
   transition:
     transform 160ms ease,
-    background 160ms ease;
+    box-shadow 160ms ease;
 }
 .primary-button:hover {
-  background: #fa3b30;
+  box-shadow: 4px 4px 0 var(--books-panel);
   transform: translate(-3px, -3px);
+}
+.primary-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 .primary-button span {
   margin-right: 10px;
@@ -215,11 +236,11 @@ h1 {
 }
 
 .library-section {
-  margin-top: 64px;
+  margin-top: 80px;
 }
 .section-heading {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
   margin-bottom: 28px;
@@ -230,11 +251,12 @@ h2 {
   line-height: 0.98;
 }
 .book-count {
+  flex: none;
   padding: 8px 12px;
-  background: #0033fe;
+  background: var(--books-ink);
   color: #fff;
   font:
-    700 0.72rem Arial,
+    700 0.75rem Arial,
     sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -245,7 +267,7 @@ h2 {
   }
   .hero-banner {
     grid-template-columns: 1fr;
-    box-shadow: 7px 7px 0 #fff022;
+    box-shadow: 6px 6px 0 var(--books-highlight);
   }
   .topbar {
     flex-wrap: wrap;
@@ -257,11 +279,14 @@ h2 {
     margin: 0;
   }
   .hero-copy {
-    min-height: 390px;
-    padding: 42px 28px;
+    padding: 36px 24px 32px;
+  }
+  .hero-subtitle {
+    margin-bottom: 26px;
+    font-size: 1.05rem;
   }
   .hero-image {
-    min-height: 210px;
+    min-height: 180px;
   }
 }
 
