@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/[secure]/atelier/compare/v1.3.0...v1.4.0) (2026-11-26)
+
+### Features
+
+* adjust design ([#81](https://github.com/[secure]/atelier/issues/81)) ([6efae45](https://github.com/[secure]/atelier/commit/6efae45070157568470d98ccfde8c331c91e52eb))
+
 ## [1.3.0](https://github.com/[secure]/atelier/compare/v1.2.3...v1.3.0) (2026-11-26)
 
 ### Features
