@@ -8,6 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       src: fileURLToPath(new URL("./src", import.meta.url)),
+      "citizen-assets": fileURLToPath(new URL("../citizen-assets/40c3-creator", import.meta.url)),
     },
   },
 });

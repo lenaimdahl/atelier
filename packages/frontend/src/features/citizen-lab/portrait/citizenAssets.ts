@@ -3,16 +3,16 @@ import { computePortraitLayout, type CitizenSelection } from "src/features/citiz
 import { COLORS } from "src/features/40c3/palette";
 import { ASSET_PART_GREEN, DECO_DEFAULT_COLOR } from "src/features/citizen-lab/design/citizenLabOptions";
 
-const RAW_ASSETS = import.meta.glob<string>("/src/assets/40c3-creator/**/*.svg", {
+const RAW_ASSETS = import.meta.glob<string>("citizen-assets/**/*.svg", {
   query: "?raw",
   import: "default",
   eager: true,
 });
 
-const ASSET_PREFIX = "/src/assets/40c3-creator/";
+const ASSET_DIR = "40c3-creator/";
 const PART_GREEN = new RegExp(ASSET_PART_GREEN, "gi");
 
-const SVGS = new Map(Object.entries(RAW_ASSETS).map(([path, svg]) => [path.slice(ASSET_PREFIX.length), svg]));
+const SVGS = new Map(Object.entries(RAW_ASSETS).map(([path, svg]) => [path.slice(path.lastIndexOf(ASSET_DIR) + ASSET_DIR.length), svg]));
 const URLS = new Map<string, string>();
 
 const toDataUrl = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;

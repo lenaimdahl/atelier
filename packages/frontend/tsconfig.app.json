@@ -16,7 +16,8 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "paths": {
-      "src/*": ["./src/*"]
+      "src/*": ["./src/*"],
+      "citizen-assets/*": ["../citizen-assets/40c3-creator/*"]
     },
 
     /* Linting */

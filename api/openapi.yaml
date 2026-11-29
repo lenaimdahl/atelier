@@ -141,8 +141,172 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /citizens/random:
+    get:
+      operationId: getRandomCitizen
+      summary: Portrait of a random 40c3 citizen
+      description: >-
+        Randomizes the figure, features and colors like the randomize button in
+        the citizen lab. Tag, logo and tilt keep their defaults.
+      responses:
+        "200":
+          description: SVG portrait
+          headers:
+            X-Citizen-Code:
+              $ref: "#/components/headers/CitizenCode"
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+  /citizens/generate:
+    post:
+      operationId: generateCitizen
+      summary: Portrait of a configured 40c3 citizen
+      description: >-
+        Fields left out keep the citizen lab defaults. Colors must come from the
+        palettes the citizen lab offers, so every portrait has a share code.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CitizenDesign"
+      responses:
+        "200":
+          description: SVG portrait
+          headers:
+            X-Citizen-Code:
+              $ref: "#/components/headers/CitizenCode"
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+        "400":
+          description: Invalid JSON, unknown field or a value outside the allowed options
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: The request body is larger than 4 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "415":
+          description: The request body is not sent as application/json
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
+  headers:
+    CitizenCode:
+      description: >-
+        Share code of the design. Opens the same citizen at
+        /citizen-lab/{code} in the frontend.
+      schema:
+        type: string
   schemas:
+    CitizenDesign:
+      type: object
+      additionalProperties: false
+      properties:
+        citizenId:
+          type: string
+          enum: [mona, barbara, bip, adam]
+          default: mona
+        features:
+          type: object
+          description: Position of the chosen option in each list of the citizen lab.
+          additionalProperties: false
+          properties:
+            hair:
+              type: integer
+              minimum: 0
+              maximum: 2
+              default: 0
+            head:
+              type: integer
+              minimum: 0
+              maximum: 7
+              default: 0
+            eyes:
+              type: integer
+              minimum: 0
+              maximum: 10
+              default: 0
+            nose:
+              type: integer
+              minimum: 0
+              maximum: 4
+              default: 4
+            mouth:
+              type: integer
+              minimum: 0
+              maximum: 10
+              default: 1
+            deco:
+              type: integer
+              minimum: 0
+              maximum: 10
+              default: 0
+        colors:
+          type: object
+          additionalProperties: false
+          properties:
+            body:
+              $ref: "#/components/schemas/CitizenColor"
+            head:
+              $ref: "#/components/schemas/CitizenColor"
+            hair:
+              $ref: "#/components/schemas/CitizenColor"
+            eyes:
+              $ref: "#/components/schemas/CitizenColor"
+            nose:
+              $ref: "#/components/schemas/CitizenColor"
+            mouth:
+              $ref: "#/components/schemas/CitizenColor"
+            deco:
+              type: string
+              enum: ["#fffbff", "#75b44b", "#15ada3", "#9fa4e8", "#c892d6", "#ee5da2", "#ea6f82", "#f88a30", "#ffbc40"]
+              default: "#fffbff"
+        tag:
+          type: object
+          additionalProperties: false
+          properties:
+            text:
+              type: string
+              maxLength: 30
+              default: ""
+            fontFamily:
+              type: string
+              enum: ["Hack, monospace", "\"Jersey 10\", monospace", "Georgia, serif"]
+              default: "Hack, monospace"
+            color:
+              type: string
+              enum: ["#75b44b", "#15ada3", "#9fa4e8", "#c892d6", "#ee5da2", "#ea6f82", "#f88a30", "#ffbc40", "#ebedf0"]
+              default: "#ffbc40"
+        logo:
+          type: object
+          additionalProperties: false
+          properties:
+            style:
+              type: string
+              enum: [none, icon, text]
+              default: none
+            color:
+              type: string
+              enum: ["#75b44b", "#15ada3", "#9fa4e8", "#c892d6", "#ee5da2", "#ea6f82", "#f88a30", "#ffbc40", "#ebedf0", "#001300"]
+              default: "#75b44b"
+        hardToClassify:
+          type: boolean
+          description: Draws the portrait tilted.
+          default: false
+    CitizenColor:
+      type: string
+      enum: ["#75b44b", "#15ada3", "#9fa4e8", "#c892d6", "#ee5da2", "#ea6f82", "#f88a30", "#ffbc40"]
+      default: "#75b44b"
     Error:
       type: object
       required:
