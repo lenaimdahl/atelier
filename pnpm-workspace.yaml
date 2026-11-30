@@ -10,7 +10,7 @@ catalog:
   "@tanstack/react-query": 5.107.1
   "@types/culori": 4.0.1
   "@types/node": 26.6.6
-  "@types/react": 19.3.0
+  "@types/react": 19.3.1
   "@types/react-dom": 19.3.0
   "@uiw/react-color-wheel": 2.10.3
   "@vitejs/plugin-react": 6.3.0
