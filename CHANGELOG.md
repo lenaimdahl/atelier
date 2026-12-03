@@ -1,3 +1,23 @@
+## [1.4.1](https://github.com/[secure]/atelier/compare/v1.4.0...v1.4.1) (2026-12-03)
+
+### Bug Fixes
+
+* **deps:** bump @babel/runtime from 8.1.2 to 8.1.3 ([#84](https://github.com/[secure]/atelier/issues/84)) [ci skip] ([b5d7ee3](https://github.com/[secure]/atelier/commit/b5d7ee3c5794a323149cdc6ee8c8b18fb4c4a06b))
+* **deps:** bump @tanstack/react-query from 5.107.1 to 5.108.4 ([#91](https://github.com/[secure]/atelier/issues/91)) [ci skip] ([3109215](https://github.com/[secure]/atelier/commit/310921577e85bb46caa0548c6e7dc1368d670537))
+* **deps:** bump @types/node from 26.6.6 to 26.6.11 ([#90](https://github.com/[secure]/atelier/issues/90)) [ci skip] ([e73c3f7](https://github.com/[secure]/atelier/commit/e73c3f7c5bef3187ab20e793b4963a856e59a03d))
+* **deps:** bump @types/react from 19.3.0 to 19.3.1 in the react group ([#82](https://github.com/[secure]/atelier/issues/82)) [ci skip] ([f5ae8a6](https://github.com/[secure]/atelier/commit/f5ae8a63f9674077a1358f18adad00d56897e433))
+* **deps:** bump @uiw/react-color-wheel from 2.10.3 to 2.10.4 ([#88](https://github.com/[secure]/atelier/issues/88)) [ci skip] ([b697211](https://github.com/[secure]/atelier/commit/b6972114ae64e4f5edfe9195566dcd9acd337f42))
+* **deps:** bump i18next from 27.1.1 to 27.2.10 ([#87](https://github.com/[secure]/atelier/issues/87)) [ci skip] ([512388b](https://github.com/[secure]/atelier/commit/512388b44b43bda3b0031ff4f0f9bc15517844d9))
+* **deps:** bump oxlint from 1.93.0 to 1.95.0 ([#92](https://github.com/[secure]/atelier/issues/92)) [ci skip] ([9676af3](https://github.com/[secure]/atelier/commit/9676af3087b02a1ac8c5dd4670422a75d731cbba))
+* **deps:** bump react-i18next from 18.0.1 to 18.0.3 ([#89](https://github.com/[secure]/atelier/issues/89)) ([ccdb37d](https://github.com/[secure]/atelier/commit/ccdb37d6ec6af31e101c2e73d048b2b9c71d3de5))
+* **deps:** bump react-router-dom from 7.18.5 to 7.18.7 ([#85](https://github.com/[secure]/atelier/issues/85)) [ci skip] ([ac5f313](https://github.com/[secure]/atelier/commit/ac5f3137a4dd11c63e4a77f256e2f7cc03f34230))
+* **deps:** bump swagger-typescript-api from 13.14.0 to 13.15.0 ([#86](https://github.com/[secure]/atelier/issues/86)) [ci skip] ([602be4c](https://github.com/[secure]/atelier/commit/602be4cc355a1e9cb0c65aa4e25fe79ef763a9c8))
+* **deps:** bump vitest from 5.1.0 to 5.1.1 in the vite group ([#83](https://github.com/[secure]/atelier/issues/83)) [ci skip] ([b1e1b36](https://github.com/[secure]/atelier/commit/b1e1b36851a75cb43d59df2241d63aeb0fb302e8))
+
+### Continuous Integration
+
+* **deps:** bump actions/setup-go from 7.0.0 to 7.1.0 ([#75](https://github.com/[secure]/atelier/issues/75)) [ci skip] ([7856e5f](https://github.com/[secure]/atelier/commit/7856e5f872646a580ecfe8fafded65f83b431fdb))
+
 ## [1.4.0](https://github.com/[secure]/atelier/compare/v1.3.0...v1.4.0) (2026-11-26)
 
 ### Features
