@@ -13,11 +13,16 @@
     "generate:api-client": "swagger-typescript-api generate --path ../../api/openapi.yaml --output src/api/generated --name generated.ts --axios"
   },
   "dependencies": {
+    "@babel/runtime": "catalog:",
+    "@fontsource-variable/instrument-sans": "catalog:",
+    "@fontsource/dm-serif-display": "catalog:",
     "@fontsource/ibm-plex-mono": "catalog:",
     "@fontsource/vt323": "catalog:",
     "@atelier/bookshelf": "workspace:*",
     "@tanstack/react-query": "catalog:",
+    "@uiw/react-color-wheel": "catalog:",
     "axios": "catalog:",
+    "culori": "catalog:",
     "i18next": "catalog:",
     "p5": "catalog:",
     "react": "catalog:",
@@ -26,6 +31,7 @@
     "react-router-dom": "catalog:"
   },
   "devDependencies": {
+    "@types/culori": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

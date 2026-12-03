@@ -1,0 +1,55 @@
+{
+  "eyebrow": "Atelier / Kontrast Lab",
+  "titleFirstLine": "Auf den Kontrast",
+  "titleSecondLine": "kommt es an.",
+  "description": "Wähl zwei beliebige Farben. Das Lab rechnet das Kontrastverhältnis nach WCAG 2.2 aus, zeigt deine Schrift live und schlägt die nächste Farbe vor, die besteht.",
+  "colorsLabel": "Farben wählen",
+  "text": "Textfarbe",
+  "background": "Hintergrund",
+  "swap": "Farben tauschen",
+  "randomize": "Zufällige Farben",
+  "apply": "Übernehmen",
+  "grades": {
+    "aaa": "Ideal",
+    "aa": "Pflicht erfüllt",
+    "large": "Nur für Überschriften",
+    "fail": "Durchgefallen"
+  },
+  "report": {
+    "title": "Zeugnis",
+    "element": "Element",
+    "required": "Pflicht",
+    "ideal": "Ideal",
+    "headings": "Überschriften",
+    "body": "Fließtext",
+    "controls": "Button-Rahmen und Icons",
+    "pass": "Ja",
+    "fail": "Nein",
+    "from": "ab {{ratio}} : 1",
+    "none": "keine Stufe",
+    "note": "Pflicht heißt WCAG AA, das verlangen Gesetze wie BITV und BFSG. Ideal heißt WCAG AAA, noch besser lesbar. Als Überschrift zählt Text ab 24 px oder ab 18,66 px fett."
+  },
+  "remark": {
+    "improve": "Da geht noch was.",
+    "perfect": "Vorbildlich. Nichts hinzuzufügen.",
+    "goalAa": "So erfüllt es die Pflicht:",
+    "goalAaa": "So wird es ideal:"
+  },
+  "poster": {
+    "title": "Gute Schrift braucht Kontrast",
+    "subtitle": "Überschrift ab 24 px",
+    "body": "Und so liest sich normaler Fließtext in 16 px. Wer schlecht sieht, im Sonnenlicht liest oder einen alten Bildschirm hat, braucht klaren Kontrast.",
+    "button": "Anmelden",
+    "link": "Mehr erfahren"
+  },
+  "footerLeft": "Kontrast Lab",
+  "footer": "Lesbar für alle.",
+  "titleField": "Dein Titel",
+  "hexLabel": "{{slot}} als Hex-Wert",
+  "wheelOpen": "Farbkreis für {{slot}} öffnen",
+  "sliders": {
+    "hue": "Farbton",
+    "saturation": "Sättigung",
+    "lightness": "Helligkeit"
+  }
+}

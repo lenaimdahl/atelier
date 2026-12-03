@@ -1,3 +1,21 @@
+## [1.4.0](https://github.com/[secure]/atelier/compare/v1.3.0...v1.4.0) (2026-11-26)
+
+### Features
+
+* adjust design ([#81](https://github.com/[secure]/atelier/issues/81)) ([6efae45](https://github.com/[secure]/atelier/commit/6efae45070157568470d98ccfde8c331c91e52eb))
+
+## [1.3.0](https://github.com/[secure]/atelier/compare/v1.2.3...v1.3.0) (2026-11-26)
+
+### Features
+
+* add contrast lab with live WCAG score, report card and colour picker ([#80](https://github.com/[secure]/atelier/issues/80)) ([70fea57](https://github.com/[secure]/atelier/commit/70fea5729db735b8fa27b075988f96ae49b254e8))
+
+## [1.2.3](https://github.com/[secure]/atelier/compare/v1.2.2...v1.2.3) (2026-11-24)
+
+### Bug Fixes
+
+* **deps:** Bump nginx-unprivileged to 1.31.10 ([147a0b6](https://github.com/[secure]/atelier/commit/147a0b619164846baa77c4c389651a6ee116814f))
+
 ## [1.2.2](https://github.com/[secure]/atelier/compare/v1.2.1...v1.2.2) (2026-11-20)
 
 ### Bug Fixes

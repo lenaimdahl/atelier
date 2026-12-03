@@ -1,0 +1,97 @@
+.score-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.score-ratio {
+  margin: 0;
+  color: var(--grade);
+  font-family: var(--cl-serif);
+  font-size: clamp(3.6rem, 11vh, 6.4rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.85;
+  transition: color 220ms;
+}
+
+.score-ratio small {
+  margin-left: 6px;
+  color: var(--frame-muted);
+  font-size: 0.32em;
+}
+
+.hallmark {
+  padding: 6px 14px;
+  border: 3px double var(--grade);
+  border-radius: 999px;
+  color: var(--grade);
+  font-family: var(--cl-serif);
+  font-size: var(--fs-lg);
+  white-space: nowrap;
+}
+
+.score-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--frame-line);
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grade);
+  transition:
+    width 260ms ease,
+    background 220ms;
+}
+
+.score-ticks {
+  position: relative;
+  height: 22px;
+  margin-top: 4px;
+  color: var(--frame-muted);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-ticks span {
+  position: absolute;
+  top: 0;
+  left: var(--tick);
+  padding-top: 6px;
+  transform: translateX(-50%);
+}
+
+.score-ticks span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 5px;
+  background: var(--frame-muted);
+}
+
+.score-ticks span:first-child {
+  transform: none;
+}
+.score-ticks span:first-child::before {
+  left: 0;
+}
+.score-ticks span:last-child {
+  transform: translateX(-100%);
+}
+.score-ticks span:last-child::before {
+  left: auto;
+  right: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .score-ratio,
+  .score-fill {
+    transition: none;
+  }
+}
