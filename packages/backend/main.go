@@ -66,6 +66,9 @@ func main() {
 	http.HandleFunc("OPTIONS /favorites", optionsHandler(corsAllowedOrigin))
 	http.HandleFunc("GET /favorites", listFavoritesHandler(database, corsAllowedOrigin))
 	http.HandleFunc("POST /favorites", addFavoriteHandler(database, corsAllowedOrigin, newRateLimiter(10, time.Minute), trustProxy))
+	http.HandleFunc("GET /citizens/random", randomCitizenHandler(corsAllowedOrigin))
+	http.HandleFunc("OPTIONS /citizens/generate", optionsHandler(corsAllowedOrigin))
+	http.HandleFunc("POST /citizens/generate", generateCitizenHandler(corsAllowedOrigin))
 
 	server := &http.Server{
 		Addr:              ":" + port,

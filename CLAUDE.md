@@ -60,6 +60,7 @@ packages/
   frontend/          # React, TypeScript, Vite; served by nginx in production
   bookshelf/         # @atelier/bookshelf: shelf, book search and dialog components
   backend/           # Go HTTP server, PostgreSQL, migrations, embedded book catalog
+  citizen-assets/    # 40c3 creator SVGs, a Go module embedded by the backend and aliased as citizen-assets in the frontend
 ```
 
 Frontend `src/`: `api/`, `components/`, `features/`, `hooks/`, `i18n/`, `pages/`, `routes/`, `types/`, `assets/`.

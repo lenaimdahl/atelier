@@ -10,6 +10,125 @@
  * ---------------------------------------------------------------
  */
 
+/** @default "#75b44b" */
+export enum CitizenColor {
+  Value75B44B = "#75b44b",
+  Value15Ada3 = "#15ada3",
+  Value9Fa4E8 = "#9fa4e8",
+  ValueC892D6 = "#c892d6",
+  ValueEe5Da2 = "#ee5da2",
+  ValueEa6F82 = "#ea6f82",
+  ValueF88A30 = "#f88a30",
+  ValueFfbc40 = "#ffbc40",
+}
+
+export interface CitizenDesign {
+  /** @default "mona" */
+  citizenId?: "mona" | "barbara" | "bip" | "adam";
+  /** Position of the chosen option in each list of the citizen lab. */
+  features?: {
+    /**
+     * @min 0
+     * @max 2
+     * @default 0
+     */
+    hair?: number;
+    /**
+     * @min 0
+     * @max 7
+     * @default 0
+     */
+    head?: number;
+    /**
+     * @min 0
+     * @max 10
+     * @default 0
+     */
+    eyes?: number;
+    /**
+     * @min 0
+     * @max 4
+     * @default 4
+     */
+    nose?: number;
+    /**
+     * @min 0
+     * @max 10
+     * @default 1
+     */
+    mouth?: number;
+    /**
+     * @min 0
+     * @max 10
+     * @default 0
+     */
+    deco?: number;
+  };
+  colors?: {
+    body?: CitizenColor;
+    head?: CitizenColor;
+    hair?: CitizenColor;
+    eyes?: CitizenColor;
+    nose?: CitizenColor;
+    mouth?: CitizenColor;
+    /** @default "#fffbff" */
+    deco?:
+      | "#fffbff"
+      | "#75b44b"
+      | "#15ada3"
+      | "#9fa4e8"
+      | "#c892d6"
+      | "#ee5da2"
+      | "#ea6f82"
+      | "#f88a30"
+      | "#ffbc40";
+  };
+  tag?: {
+    /**
+     * @maxLength 30
+     * @default ""
+     */
+    text?: string;
+    /** @default "Hack, monospace" */
+    fontFamily?:
+      | "Hack, monospace"
+      | '"Jersey 10", monospace'
+      | "Georgia, serif";
+    /** @default "#ffbc40" */
+    color?:
+      | "#75b44b"
+      | "#15ada3"
+      | "#9fa4e8"
+      | "#c892d6"
+      | "#ee5da2"
+      | "#ea6f82"
+      | "#f88a30"
+      | "#ffbc40"
+      | "#ebedf0";
+  };
+  logo?: {
+    /** @default "none" */
+    style?: "none" | "icon" | "text";
+    /** @default "#75b44b" */
+    color?:
+      | "#75b44b"
+      | "#15ada3"
+      | "#9fa4e8"
+      | "#c892d6"
+      | "#ee5da2"
+      | "#ea6f82"
+      | "#f88a30"
+      | "#ffbc40"
+      | "#ebedf0"
+      | "#001300";
+  };
+  /**
+   * Draws the portrait tilted.
+   * @default false
+   */
+  hardToClassify?: boolean;
+}
+
 export interface Error {
   error: string;
 }
@@ -347,6 +466,39 @@ export class Api<
         body: data,
         type: ContentType.Json,
         format: "json",
+        ...params,
+      }),
+  };
+  citizens = {
+    /**
+     * @description Randomizes the figure, features and colors like the randomize button in the citizen lab. Tag, logo and tilt keep their defaults.
+     *
+     * @name GetRandomCitizen
+     * @summary Portrait of a random 40c3 citizen
+     * @request GET:/citizens/random
+     */
+    getRandomCitizen: (params: RequestParams = {}) =>
+      this.request<string, any>({
+        path: `/citizens/random`,
+        method: "GET",
+        format: "blob",
+        ...params,
+      }),
+
+    /**
+     * @description Fields left out keep the citizen lab defaults. Colors must come from the palettes the citizen lab offers, so every portrait has a share code.
+     *
+     * @name GenerateCitizen
+     * @summary Portrait of a configured 40c3 citizen
+     * @request POST:/citizens/generate
+     */
+    generateCitizen: (data: CitizenDesign, params: RequestParams = {}) =>
+      this.request<string, Error>({
+        path: `/citizens/generate`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "blob",
         ...params,
       }),
   };
